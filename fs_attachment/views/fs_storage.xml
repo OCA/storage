@@ -9,7 +9,7 @@
         <field name="arch" type="xml">
             <field name="options" position="after">
                 <separator string="Attachment" />
-                <field name="optimizes_directory_path" />
+                <field name="directory_path_depth" />
                 <field name="autovacuum_gc" />
                 <field name="use_as_default_for_attachments" />
                 <field

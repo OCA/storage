@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 import hashlib
 import os
+from contextlib import contextmanager
 from unittest import mock
 
 from ..models.ir_attachment import is_checksum_format
@@ -34,7 +35,7 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
         self.assertEqual(attachment_2.store_fname, store_fname)
         old_path = store_fname.partition("://")[2]
 
-        self.temp_backend.optimizes_directory_path = True
+        self.temp_backend.directory_path_depth = "2"
         # limit=1 selects one attachment, but its file is shared by both
         self.env["ir.attachment"]._cron_fs_optimize_directory_path(limit=1)
         self.gc_file_model._gc_files_unsafe()
@@ -54,7 +55,7 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
 
         # the file is already marked when it is written: only a new mark counts
         gc_marked = self._gc_marked(store_fname)
-        self.temp_backend.optimizes_directory_path = True
+        self.temp_backend.directory_path_depth = "2"
         fs = self.env["fs.storage"].get_fs_by_code(self.temp_backend.code)
         with (
             mock.patch.object(type(fs), "copy", side_effect=MyException),
@@ -109,7 +110,7 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
     def test_cron_deactivates_when_done(self):
         self._create_root_attachment(b"first file", name="first.txt")
         self._create_root_attachment(b"second file", name="second.txt")
-        self.temp_backend.optimizes_directory_path = True
+        self.temp_backend.directory_path_depth = "2"
         cron = self.env.ref("fs_attachment.ir_cron_fs_optimize_directory_path")
         attachment_model = self.env["ir.attachment"]
 
@@ -151,7 +152,7 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
         self._clear_checksum(attachment)
 
         self.assertEqual(
-            attachment._get_optimized_path(),
+            attachment._get_path_at_depth(2),
             f"{filename[:2]}/{filename[2:4]}/{filename}",
         )
 
@@ -163,7 +164,7 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
 
         key = hashlib.sha1(filename.encode()).hexdigest()
         self.assertEqual(
-            attachment._get_optimized_path(),
+            attachment._get_path_at_depth(2),
             f"{key[:2]}/{key[2:4]}/{filename}",
         )
 
@@ -177,7 +178,7 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
         old_path = attachment.store_fname.partition("://")[2]
         self.assertNotIn("/", old_path)
 
-        self.temp_backend.optimizes_directory_path = True
+        self.temp_backend.directory_path_depth = "2"
         self.env["ir.attachment"]._cron_fs_optimize_directory_path()
         self.gc_file_model._gc_files_unsafe()
 
@@ -194,3 +195,82 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
             ),
             0,
         )
+
+    def test_path_from_key(self):
+        attachment_model = self.env["ir.attachment"]
+        self.assertEqual(attachment_model._path_from_key("deadbeef", 0), "deadbeef")
+        self.assertEqual(attachment_model._path_from_key("deadbeef", 1), "de/deadbeef")
+        self.assertEqual(
+            attachment_model._path_from_key("deadbeef", 2), "de/ad/deadbeef"
+        )
+        self.assertEqual(
+            attachment_model._path_from_key("deadbeef", 1, filename="a.txt"),
+            "de/a.txt",
+        )
+
+    def test_write_at_directory_path_depth(self):
+        content = b"written at depth"
+        checksum = hashlib.sha1(content).hexdigest()
+        for depth, expected in (
+            ("0", checksum),
+            ("1", f"{checksum[:2]}/{checksum}"),
+            ("2", f"{checksum[:2]}/{checksum[2:4]}/{checksum}"),
+        ):
+            with self.subTest(depth=depth):
+                self.temp_backend.write(
+                    {"directory_path_depth": depth, "use_filename_obfuscation": True}
+                )
+                attachment = (
+                    self.env["ir.attachment"]
+                    .with_context(storage_location=self.temp_backend.code)
+                    .create({"name": "test.txt", "raw": content})
+                )
+                self.assertEqual(attachment.store_fname, f"tmp_dir://{expected}")
+
+    def test_cron_moves_files_to_any_depth(self):
+        content = b"moved between depths"
+        attachment = self._create_root_attachment(content)
+        filename = attachment.store_fname.partition("://")[2]
+        checksum = attachment.checksum
+        for depth, expected in (
+            ("2", f"{checksum[:2]}/{checksum[2:4]}/{filename}"),
+            ("1", f"{checksum[:2]}/{filename}"),
+            ("0", filename),
+        ):
+            with self.subTest(depth=depth):
+                self.temp_backend.directory_path_depth = depth
+                self.env["ir.attachment"]._cron_fs_optimize_directory_path()
+                self.gc_file_model._gc_files_unsafe()
+                self.assertEqual(attachment.store_fname, f"tmp_dir://{expected}")
+                self.assertEqual(attachment.raw, content)
+
+    @contextmanager
+    def _without_directory_path_depth(self, storage):
+        """Empty the depth of the storage during the block
+
+        The column is NOT NULL: the empty value is only set in the cache.
+        """
+        # save the pending values first: Odoo logs an error when the cache
+        # replaces a value not saved to the database yet
+        storage.flush_recordset()
+        field = storage._fields["directory_path_depth"]
+        self.env.cache.set(storage, field, False)
+        try:
+            yield
+        finally:
+            storage.invalidate_recordset(["directory_path_depth"])
+
+    def test_cron_skips_storage_without_depth(self):
+        # moving files must be absolutely safe: it must never run with a
+        # missing depth, which would move all the files of the storage
+        attachment = self._create_root_attachment(b"no depth")
+        store_fname = attachment.store_fname
+        self.temp_backend.directory_path_depth = "2"
+
+        logger = "odoo.addons.fs_attachment.models.ir_attachment"
+        with (
+            self._without_directory_path_depth(self.temp_backend),
+            self.assertLogs(logger, "WARNING"),
+        ):
+            self.env["ir.attachment"]._cron_fs_optimize_directory_path()
+        self.assertEqual(attachment.store_fname, store_fname)

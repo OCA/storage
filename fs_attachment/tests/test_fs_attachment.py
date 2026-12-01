@@ -31,7 +31,7 @@ class TestFSAttachment(TestFSAttachmentCommon):
         self.assertEqual(attachment.raw, b"new")
 
     def test_create_attachment_with_meaningful_name(self):
-        """In this test we use a backend with 'optimizes_directory_path',
+        """In this test we use a backend with 'directory_path_depth' at 2-level,
         which rewrites the filename to be a meaningful name.
         We ensure that the rewritten path is consistently used,
         meaning we can read the file after.

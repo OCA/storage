@@ -6,7 +6,7 @@ from odoo.tools import SQL
 from odoo.addons.server_environment.uninstall import restore_env_managed_columns
 
 ENV_MANAGED_FIELDS = [
-    "optimizes_directory_path",
+    "directory_path_depth",
     "autovacuum_gc",
     "base_url",
     "is_directory_path_in_url",

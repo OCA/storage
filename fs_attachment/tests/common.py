@@ -19,6 +19,7 @@ class TestFSAttachmentCommon(TransactionCase):
                 "protocol": "file",
                 "code": "tmp_dir",
                 "directory_path": temp_dir,
+                "directory_path_depth": "0",
             }
         )
         cls.backend_optimized = cls.env["fs.storage"].create(
@@ -27,7 +28,7 @@ class TestFSAttachmentCommon(TransactionCase):
                 "protocol": "file",
                 "code": "tmp_opt",
                 "directory_path": temp_dir,
-                "optimizes_directory_path": True,
+                "directory_path_depth": "2",
             }
         )
         cls.temp_dir = temp_dir
@@ -47,6 +48,7 @@ class TestFSAttachmentCommon(TransactionCase):
                 "protocol": "file",
                 "code": "tmp_dir",
                 "directory_path": self.temp_dir,
+                "directory_path_depth": "0",
             }
         )
         self.backend_optimized.write(
@@ -54,7 +56,7 @@ class TestFSAttachmentCommon(TransactionCase):
                 "protocol": "file",
                 "code": "tmp_opt",
                 "directory_path": self.temp_dir,
-                "optimizes_directory_path": True,
+                "directory_path_depth": "2",
             }
         )
 
@@ -65,7 +67,7 @@ class TestFSAttachmentCommon(TransactionCase):
             full_path = os.path.join(self.temp_dir, f)
             if os.path.isfile(full_path):
                 os.remove(full_path)
-            else:  # using optimizes_directory_path, we'll have a directory
+            else:  # using directory_path_depth, we'll have a directory
                 shutil.rmtree(full_path)
 
 

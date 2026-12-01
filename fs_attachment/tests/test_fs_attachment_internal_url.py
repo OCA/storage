@@ -20,6 +20,7 @@ class TestFsAttachmentInternalUrl(HttpCase):
                 "code": "tmp_dir",
                 "directory_path": temp_dir,
                 "base_url": "http://my.public.files/",
+                "directory_path_depth": "0",
             }
         )
         cls.temp_dir = temp_dir

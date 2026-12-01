@@ -307,7 +307,7 @@ class TestFsStorage(TestFSAttachmentCommon):
                 "code": "file",
                 "base_url": "https://localhost/images",
                 "protocol": "odoofs",
-                "optimizes_directory_path": True,
+                "directory_path_depth": "2",
                 "use_filename_obfuscation": False,
             }
         )

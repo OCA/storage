@@ -17,7 +17,7 @@ class FSStorage(models.Model):
         env_fields = super()._server_env_fields
         env_fields.update(
             {
-                "optimizes_directory_path": {},
+                "directory_path_depth": {},
                 "autovacuum_gc": {},
                 "base_url": {},
                 "is_directory_path_in_url": {},

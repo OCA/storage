@@ -20,14 +20,17 @@ _logger = logging.getLogger(__name__)
 class FsStorage(models.Model):
     _inherit = "fs.storage"
 
-    optimizes_directory_path = fields.Boolean(
-        help="If checked, the directory path will be optimized to avoid "
-        "too much files into the same directory. This options is used when the "
-        "storage is used to store attachments. Depending on the storage, this "
-        "option can be ignored. It's useful for storage based on real file. "
-        "This way, files with similar properties will be stored in the same "
-        "directory, avoiding overcrowding in the root directory and optimizing "
-        "access times."
+    directory_path_depth = fields.Selection(
+        selection=[
+            ("0", "Flat"),
+            ("1", "1-level (recommended)"),
+            ("2", "2-level"),
+        ],
+        default="1",
+        required=True,
+        help="Sub-directories named after the file's checksum. "
+        "For 'deadbeef': flat 'deadbeef', 1-level 'de/deadbeef', "
+        "2-level 'de/ad/deadbeef'.",
     )
     autovacuum_gc = fields.Boolean(
         string="Autovacuum Garbage Collection",
@@ -217,8 +220,8 @@ class FsStorage(models.Model):
 
     @api.model
     @tools.ormcache("code")
-    def _must_optimize_directory_path(self, code):
-        return self.sudo().get_by_code(code).optimizes_directory_path
+    def _get_directory_path_depth(self, code):
+        return int(self.sudo().get_by_code(code).directory_path_depth or 0)
 
     @api.model
     @tools.ormcache("code")
@@ -229,13 +232,6 @@ class FsStorage(models.Model):
     @tools.ormcache("code")
     def _must_use_filename_obfuscation(self, code):
         return self.sudo().get_by_code(code).use_filename_obfuscation
-
-    @api.model
-    def _get_storages_to_optimize_directory_path(self):
-        """Return the storages whose files must be moved to the optimized layout"""
-        # filtered() instead of a search domain: the field can be provided by
-        # the server environment, in which case it is not a database column
-        return self.sudo().search([]).filtered(lambda s: s.optimizes_directory_path)
 
     @api.model
     def _fs_move_file(self, store_fname, target_store_fname, unsafe=False):

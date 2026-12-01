@@ -467,13 +467,17 @@ record into odoo. To create a new storage, go to the menu
 specifics fields are available under the section ‘Attachment’ to
 configure the way attachments will be stored in the filesystem.</p>
 <ul>
-<li><p class="first"><tt class="docutils literal">Optimizes Directory Path</tt>: This option is useful if you need to
-prevent having too many files in a single directory. It will create a
-directory structure based on the attachment’s checksum (with 2 levels
-of depth) For example, if the checksum is <tt class="docutils literal">123456789</tt>, the file will
-be stored in the directory <tt class="docutils literal"><span class="pre">/path/to/storage/12/34/my_file-1-0.txt</span></tt>.
-Files stored before this option was enabled stay at the root of the
-storage. To move them, activate the scheduled action
+<li><p class="first"><tt class="docutils literal">Directory Path Depth</tt>: This option is useful if you need to prevent
+having too many files in a single directory. It stores the files in
+sub-directories named after the attachment’s checksum. For example, if
+the checksum is <tt class="docutils literal">deadbeef</tt>, the file will be stored as:</p>
+<ul class="simple">
+<li><tt class="docutils literal">Flat</tt>: <tt class="docutils literal">/path/to/storage/deadbeef</tt></li>
+<li><tt class="docutils literal"><span class="pre">1-level</span> (recommended)</tt>: <tt class="docutils literal">/path/to/storage/de/deadbeef</tt></li>
+<li><tt class="docutils literal"><span class="pre">2-level</span></tt>: <tt class="docutils literal">/path/to/storage/de/ad/deadbeef</tt></li>
+</ul>
+<p>Files stored before this option was changed stay at their former
+depth. To move them, activate the scheduled action
 <tt class="docutils literal">Filesystem Storage: move files to optimized directories</tt>. It moves
 them by batch and reports how many files remain.</p>
 </li>
@@ -609,7 +613,7 @@ disabled by default.</p>
 <p>When you configure a storage through the use of server environment file,
 you can provide values for the following keys:</p>
 <ul class="simple">
-<li><tt class="docutils literal">optimizes_directory_path</tt></li>
+<li><tt class="docutils literal">directory_path_depth</tt></li>
 <li><tt class="docutils literal">autovacuum_gc</tt></li>
 <li><tt class="docutils literal">base_url</tt></li>
 <li><tt class="docutils literal">is_directory_path_in_url</tt></li>

@@ -8,13 +8,16 @@ In addition to the common fields available to configure a storage,
 specifics fields are available under the section 'Attachment' to
 configure the way attachments will be stored in the filesystem.
 
-- `Optimizes Directory Path`: This option is useful if you need to
-  prevent having too many files in a single directory. It will create a
-  directory structure based on the attachment's checksum (with 2 levels
-  of depth) For example, if the checksum is `123456789`, the file will
-  be stored in the directory `/path/to/storage/12/34/my_file-1-0.txt`.
-  Files stored before this option was enabled stay at the root of the
-  storage. To move them, activate the scheduled action `Filesystem
+- `Directory Path Depth`: This option is useful if you need to prevent having too
+  many files in a single directory. It stores the files in
+  sub-directories named after the attachment's checksum. For example, if
+  the checksum is `deadbeef`, the file will be stored as:
+  - `Flat`: `/path/to/storage/deadbeef`
+  - `1-level (recommended)`: `/path/to/storage/de/deadbeef`
+  - `2-level`: `/path/to/storage/de/ad/deadbeef`
+
+  Files stored before this option was changed stay at their former
+  depth. To move them, activate the scheduled action `Filesystem
   Storage: move files to optimized directories`. It moves them by batch
   and reports how many files remain.
 
@@ -155,7 +158,7 @@ attachments from URLs.
 When you configure a storage through the use of server environment file,
 you can provide values for the following keys:
 
-- `optimizes_directory_path`
+- `directory_path_depth`
 - `autovacuum_gc`
 - `base_url`
 - `is_directory_path_in_url`
