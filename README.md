@@ -18,6 +18,13 @@ storage
 
 [//]: # (addons)
 
+Available addons
+----------------
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[fs_storage](fs_storage/) | 20.0.1.0.0 |  | Implement the concept of Storage with amazon S3, sftp...
+
+
 Unported addons
 ---------------
 addon | version | maintainers | summary
@@ -32,7 +39,6 @@ addon | version | maintainers | summary
 [fs_folder_ms_drive](fs_folder_ms_drive/) | 18.0.2.0.0 (unported) | <a href='https://github.com/lmignon'><img src='https://github.com/lmignon.png' width='32' height='32' style='border-radius:50%;' alt='lmignon'/></a> | Display and manage your files from Microsoft drives from within Odoo
 [fs_folder_webdav](fs_folder_webdav/) | 18.0.1.0.0 (unported) | <a href='https://github.com/jguenat'><img src='https://github.com/jguenat.png' width='32' height='32' style='border-radius:50%;' alt='jguenat'/></a> | UI improvement when managing WebDAV folder
 [fs_image](fs_image/) | 18.0.1.0.0 (unported) | <a href='https://github.com/lmignon'><img src='https://github.com/lmignon.png' width='32' height='32' style='border-radius:50%;' alt='lmignon'/></a> | Field to store images into filesystem storages
-[fs_storage](fs_storage/) | 19.0.1.1.3 (unported) |  | Implement the concept of Storage with amazon S3, sftp...
 [fs_storage_environment](fs_storage_environment/) | 19.0.1.0.0 (unported) |  | Allows to use server environment with fs storage
 [fs_storage_ms_drive](fs_storage_ms_drive/) | 18.0.2.0.0 (unported) | <a href='https://github.com/lmignon'><img src='https://github.com/lmignon.png' width='32' height='32' style='border-radius:50%;' alt='lmignon'/></a> | Add the microsoft drives (OneDrive, Sharepoint) as a storage backend
 [image_tag](image_tag/) | 18.0.1.0.0 (unported) |  | Image tag model

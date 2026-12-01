@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-storage"
+version = "20.0.20261201.0"
+dependencies = [
+    "odoo-addon-fs_storage==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
