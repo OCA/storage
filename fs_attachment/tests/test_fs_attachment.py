@@ -345,6 +345,26 @@ class TestFSAttachment(TestFSAttachmentCommon):
         self.assertEqual(attachment.db_datas.content, b"content")
         self.assertEqual(attachment.mimetype, "text/plain")
 
+    def test_stream_db_attachment_with_url(self):
+        # e.g. an asset bundle stored in the database by the force db rules
+        self.temp_backend.use_as_default_for_attachments = True
+        self.temp_backend.force_db_for_default_attachment_rules = '{"text/css": 0}'
+        attachment = self.ir_attachment_model.create(
+            {
+                "name": "web.assets_test.min.css",
+                "raw": b"body {}",
+                "mimetype": "text/css",
+                "url": "/web/assets/1234567/web.assets_test.min.css",
+                "public": True,
+            }
+        )
+        self.env.flush_all()
+        self.assertFalse(attachment.store_fname)
+        stream = attachment._to_http_stream()
+        self.assertEqual(stream.type, "data")
+        self.assertEqual(stream.data, b"body {}")
+        self.assertEqual(stream.mimetype, "text/css")
+
     def test_force_storage_to_db(self):
         self.temp_backend.use_as_default_for_attachments = True
         attachment = self.ir_attachment_model.create(

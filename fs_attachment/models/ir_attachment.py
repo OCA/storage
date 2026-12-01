@@ -22,6 +22,7 @@ from slugify import slugify
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
+from odoo.http.stream import Stream
 from odoo.modules.registry import Registry
 from odoo.tools.binary import BinaryValue
 
@@ -434,6 +435,24 @@ class IrAttachment(models.Model):
         self.ensure_one()
         if self._is_file_from_a_storage(self.store_fname):
             return FsStream.from_fs_attachment(self)
+        if not self.store_fname and self.url and self.db_datas:
+            # Odoo 20 streams an attachment without store_fname as a redirect to
+            # its url, even when its content is in the database. The asset bundles
+            # kept in the database (force_db_for_default_attachment_rules, the
+            # default rules store all JS and CSS there) have their own route as
+            # url: the browser would loop on the redirect. Serve the content, as
+            # Odoo 19 did.
+            data = self.raw.content
+            return Stream(
+                type="data",
+                data=data,
+                last_modified=self.write_date,
+                size=len(data),
+                mimetype=self.mimetype,
+                download_name=self.name,
+                etag=self.checksum,
+                public=self.public,
+            )
         return super()._to_http_stream()
 
     ##############################################
