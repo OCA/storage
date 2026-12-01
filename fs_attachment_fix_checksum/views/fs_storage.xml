@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Camptocamp SA
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record model="ir.ui.view" id="fs_storage_form_view">
+        <field name="name">fs.storage.form (in fs_attachment_fix_checksum)</field>
+        <field name="model">fs.storage</field>
+        <field name="inherit_id" ref="fs_storage.fs_storage_form_view" />
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button
+                    type="object"
+                    name="action_fix_empty_checksum"
+                    string="Fix Empty Checksums"
+                />
+            </header>
+        </field>
+    </record>
+</odoo>
