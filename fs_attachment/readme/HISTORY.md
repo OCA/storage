@@ -1,3 +1,10 @@
+## 18.0.2.2.5 (2026-12-01)
+
+### Features
+
+- Add a scheduled action to move files stored before `optimizes_directory_path` was enabled into the optimized directory layout.
+
+
 ## 18.0.2.2.0 (2025-10-20)
 
 ### Features
