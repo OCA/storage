@@ -1,3 +1,14 @@
+## 18.0.2.1.4 (2026-12-01)
+
+### Features
+
+- - Remove the dependancy of server_environment module and make fs_storage_environment a bridge between fs_storage and server_environment modules. ([#627](https://github.com/OCA/storage/issues/627))
+
+### Bugfixes
+
+- Scope the warnings filter set by the ``@deprecated`` decorator so that calling a deprecated ``fs.storage`` method no longer overrides the process-wide warning filters (e.g. the ones set by Odoo). ([#701](https://github.com/OCA/storage/issues/701))
+
+
 ## 18.0.2.1.0 (2025-10-20)
 
 ### Features
