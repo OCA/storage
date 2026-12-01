@@ -951,8 +951,24 @@ class IrAttachment(models.Model):
         """
         if self._is_storage_disabled():
             return
+        done, remaining = self._fs_move_misplaced_files(limit=limit)
+        # nothing left to move: the cron must be reactivated manually if needed
+        self.env["ir.cron"]._notify_progress(
+            done=done, remaining=remaining, deactivate=not remaining
+        )
+
+    @api.model
+    def _fs_move_misplaced_files(self, extra_domain=None, limit=1000):
+        """Move a batch of files not at their storage's depth
+
+        :param extra_domain: restricts the attachments whose file is moved
+        :param limit: the maximum number of files to move
+        :return: the number of files moved and of files still to move
+        """
         storages = self.env["fs.storage"].sudo().search([])
         domain = self._get_misplaced_attachments_domain_for_storages(storages)
+        if extra_domain:
+            domain = AND([domain, extra_domain])
 
         # skip_res_field_check: include the attachments of binary fields
         attachment_model = self.sudo().with_context(skip_res_field_check=True)
@@ -984,10 +1000,7 @@ class IrAttachment(models.Model):
         [(remaining,)] = attachment_model._read_group(
             domain, aggregates=["store_fname:count_distinct"]
         )
-        # nothing left to move: the cron must be reactivated manually if needed
-        self.env["ir.cron"]._notify_progress(
-            done=len(groups), remaining=remaining, deactivate=not remaining
-        )
+        return len(groups), remaining
 
     def _get_path_at_depth(self, depth):
         """Return the path of the attachment's file at the given depth
