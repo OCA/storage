@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import io
 import logging
 import mimetypes
@@ -38,15 +37,6 @@ FS_FILENAME_RE_PARSER = re.compile(
 
 def is_true(strval):
     return bool(strtobool(strval or "0"))
-
-
-def is_checksum_format(value):
-    """Return whether the value has the format of an attachment checksum
-
-    The checksum of an attachment is a SHA-1 in hexadecimal. Only the format
-    is checked, not that it matches the content of a file.
-    """
-    return bool(re.fullmatch(r"[0-9a-f]{40}", value or ""))
 
 
 def clean_fs(files):
@@ -938,6 +928,8 @@ class IrAttachment(models.Model):
                 [
                     # every file of the storage, at any depth
                     ("store_fname", "=like", f"{prefix}%"),
+                    # the directories come from the checksum
+                    ("checksum", "!=", False),
                     # misplaced: too few sub-directories OR too many
                     "|",
                     # too few: NOT in at least 'depth' sub-directories
@@ -1006,17 +998,9 @@ class IrAttachment(models.Model):
         self.ensure_one()
         path = self.store_fname.partition("://")[2]
         filename = os.path.basename(path)
-        key = self.checksum
-        # We should always have a checksum, but in case this does not happen,
-        # we must get one
-        if not key:
-            if is_checksum_format(filename):
-                key = filename
-            else:
-                key = hashlib.sha1(filename.encode()).hexdigest()
-        # keep the file name: it differs from the key when the storage
+        # keep the file name: it differs from the checksum when the storage
         # does not use filename obfuscation
-        return self._path_from_key(key, depth, filename=filename)
+        return self._path_from_key(self.checksum, depth, filename=filename)
 
     @api.model
     def _path_from_key(self, key, depth, filename=None):

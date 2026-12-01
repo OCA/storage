@@ -5,7 +5,6 @@ import os
 from contextlib import contextmanager
 from unittest import mock
 
-from ..models.ir_attachment import is_checksum_format
 from .common import MyException, TestFSAttachmentCommon
 
 
@@ -130,14 +129,6 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
         self.assertEqual(progress.remaining, 0)
         self.assertTrue(progress.deactivate)
 
-    def test_is_checksum_format(self):
-        checksum = hashlib.sha1(b"content").hexdigest()
-        self.assertTrue(is_checksum_format(checksum))
-        self.assertFalse(is_checksum_format(checksum.upper()))
-        self.assertFalse(is_checksum_format(checksum[:-1]))
-        self.assertFalse(is_checksum_format("test-1-0.txt"))
-        self.assertFalse(is_checksum_format(None))
-
     def _clear_checksum(self, attachment):
         self.env.cr.execute(
             "UPDATE ir_attachment SET checksum = NULL WHERE id = %s",
@@ -145,28 +136,16 @@ class TestFSAttachmentOptimizeDirectoryPath(TestFSAttachmentCommon):
         )
         attachment.invalidate_recordset(["checksum"])
 
-    def test_optimized_path_without_checksum_uses_checksum_filename(self):
-        self.temp_backend.use_filename_obfuscation = True
-        attachment = self._create_root_attachment(b"obfuscated")
-        filename = attachment.store_fname.partition("://")[2]
+    def test_cron_ignores_files_without_checksum(self):
+        attachment = self._create_root_attachment(b"no checksum")
+        store_fname = attachment.store_fname
         self._clear_checksum(attachment)
 
-        self.assertEqual(
-            attachment._get_path_at_depth(2),
-            f"{filename[:2]}/{filename[2:4]}/{filename}",
-        )
+        self.temp_backend.directory_path_depth = "2"
+        self.env["ir.attachment"]._cron_fs_optimize_directory_path()
+        attachment.invalidate_recordset()
 
-    def test_optimized_path_without_checksum_hashes_filename(self):
-        attachment = self._create_root_attachment(b"readable name")
-        filename = attachment.store_fname.partition("://")[2]
-        self.assertFalse(is_checksum_format(filename))
-        self._clear_checksum(attachment)
-
-        key = hashlib.sha1(filename.encode()).hexdigest()
-        self.assertEqual(
-            attachment._get_path_at_depth(2),
-            f"{key[:2]}/{key[2:4]}/{filename}",
-        )
+        self.assertEqual(attachment.store_fname, store_fname)
 
     def test_optimize_directory_path_of_existing_files(self):
         content = b"This is a test attachment"
