@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import io
 import logging
 import mimetypes
@@ -38,15 +37,6 @@ FS_FILENAME_RE_PARSER = re.compile(
 
 def is_true(strval):
     return bool(strtobool(strval or "0"))
-
-
-def is_checksum_format(value):
-    """Return whether the value has the format of an attachment checksum
-
-    The checksum of an attachment is a SHA-1 in hexadecimal. Only the format
-    is checked, not that it matches the content of a file.
-    """
-    return bool(re.fullmatch(r"[0-9a-f]{40}", value or ""))
 
 
 def clean_fs(files):
@@ -437,10 +427,9 @@ class IrAttachment(models.Model):
         key = self.env.context.get("force_storage_key")
         if not key:
             key = self._compute_checksum(bin_data)
-        if self.env["fs.storage"]._must_optimize_directory_path(storage_code):
-            key = self._optimized_path_from_key(key)
+        depth = self.env["fs.storage"]._get_directory_path_depth(storage_code)
         # Generate a unique directory path based on the file's hash
-        return key
+        return self._path_from_key(key, depth)
 
     def _build_fs_filename(self):
         """Build the filename to store in the filesystem storage
@@ -914,35 +903,72 @@ class IrAttachment(models.Model):
                 clean_fs(files_to_clean)
 
     @api.model
-    def _get_root_attachments_domain_for_storages(self, storages):
-        """Return the domain of the attachments at the root of the storages"""
-        # a path without '/' after '<code>://' is at the root of the storage
+    def _get_misplaced_attachments_domain_for_storages(self, storages):
+        """Return the domain of the attachments not at their storage's depth"""
+        # a filename has no '/': a path at depth N has exactly N '/'
         # NOTE: OR(...) returns FALSE_LEAF when storages is empty
-        return OR(
-            [
-                [
-                    ("store_fname", "=like", f"{storage.code}://%"),
-                    "!",
-                    ("store_fname", "=like", f"{storage.code}://%/%"),
-                ]
-                for storage in storages
-            ]
+        valid_depths = dict(
+            self.env["fs.storage"]._fields["directory_path_depth"].selection
         )
+        domains = []
+        for storage in storages:
+            # a missing depth must not be read as flat: it would move all the
+            # files of the storage to its root
+            if storage.directory_path_depth not in valid_depths:
+                _logger.warning(
+                    "Storage %s has no valid directory path depth (%r): "
+                    "its files are not moved",
+                    storage.code,
+                    storage.directory_path_depth,
+                )
+                continue
+            prefix = f"{storage.code}://"
+            depth = int(storage.directory_path_depth)
+            domains.append(
+                [
+                    # every file of the storage, at any depth
+                    ("store_fname", "=like", f"{prefix}%"),
+                    # the directories come from the checksum
+                    ("checksum", "!=", False),
+                    # misplaced: too few sub-directories OR too many
+                    "|",
+                    # too few: NOT in at least 'depth' sub-directories
+                    "!",
+                    ("store_fname", "=like", prefix + "%/" * depth + "%"),
+                    # too many: in at least 'depth + 1' sub-directories
+                    ("store_fname", "=like", prefix + "%/" * (depth + 1) + "%"),
+                ]
+            )
+        return OR(domains)
 
     @api.model
     def _cron_fs_optimize_directory_path(self, limit=1000):
-        """Move files stored before 'optimizes_directory_path' was enabled
+        """Move files stored at another depth than 'directory_path_depth'
 
-        Files written before the option was enabled stay at the root of the
-        storage. This moves them by batch into the '<xx>/<yy>/' sub-directories
-        so that the storage only contains files in the optimized layout.
+        Files written before 'directory_path_depth' was changed stay at their
+        former depth. This moves them by batch into the sub-directories of the
+        current depth so that the storage only contains files in this layout.
         """
         if self._is_storage_disabled():
             return
-        storages = self.env["fs.storage"]._get_storages_to_optimize_directory_path()
-        if not storages:
-            return
-        domain = self._get_root_attachments_domain_for_storages(storages)
+        done, remaining = self._fs_move_misplaced_files(limit=limit)
+        # nothing left to move: the cron must be reactivated manually if needed
+        self.env["ir.cron"]._notify_progress(
+            done=done, remaining=remaining, deactivate=not remaining
+        )
+
+    @api.model
+    def _fs_move_misplaced_files(self, extra_domain=None, limit=1000):
+        """Move a batch of files not at their storage's depth
+
+        :param extra_domain: restricts the attachments whose file is moved
+        :param limit: the maximum number of files to move
+        :return: the number of files moved and of files still to move
+        """
+        storages = self.env["fs.storage"].sudo().search([])
+        domain = self._get_misplaced_attachments_domain_for_storages(storages)
+        if extra_domain:
+            domain = AND([domain, extra_domain])
 
         # skip_res_field_check: include the attachments of binary fields
         attachment_model = self.sudo().with_context(skip_res_field_check=True)
@@ -965,49 +991,40 @@ class IrAttachment(models.Model):
         # outside this code, prefer to use _fs_move_file without unsafe
         for store_fname, file_attachments in groups.items():
             storage_code = store_fname.partition("://")[0]
-            optimized_path = file_attachments[0]._get_optimized_path()
-            target_store_fname = f"{storage_code}://{optimized_path}"
+            depth = fs_storage_model._get_directory_path_depth(storage_code)
+            target_path = file_attachments[0]._get_path_at_depth(depth)
+            target_store_fname = f"{storage_code}://{target_path}"
             file_attachments._force_write_store_fname(target_store_fname)
             fs_storage_model._fs_move_file(store_fname, target_store_fname, unsafe=True)
 
         [(remaining,)] = attachment_model._read_group(
             domain, aggregates=["store_fname:count_distinct"]
         )
-        # nothing left to move: the cron must be reactivated manually if needed
-        self.env["ir.cron"]._notify_progress(
-            done=len(groups), remaining=remaining, deactivate=not remaining
-        )
+        return len(groups), remaining
 
-    def _get_optimized_path(self):
-        """Return the path of the attachment's file in the optimized layout
+    def _get_path_at_depth(self, depth):
+        """Return the path of the attachment's file at the given depth
 
-        The '<xx>/<yy>' directory comes from the checksum, and the file keeps
-        its current name.
+        The directories come from the checksum, and the file keeps its
+        current name.
         """
         self.ensure_one()
         path = self.store_fname.partition("://")[2]
         filename = os.path.basename(path)
-        key = self.checksum
-        # We should always have a checksum, but in case this does not happen,
-        # we must get one
-        if not key:
-            if is_checksum_format(filename):
-                key = filename
-            else:
-                key = hashlib.sha1(filename.encode()).hexdigest()
-        # keep the file name: it differs from the key when the storage
+        # keep the file name: it differs from the checksum when the storage
         # does not use filename obfuscation
-        return self._optimized_path_from_key(key, filename=filename)
+        return self._path_from_key(self.checksum, depth, filename=filename)
 
     @api.model
-    def _optimized_path_from_key(self, key, filename=None):
-        """Return the path in the optimized layout: '<xx>/<yy>/<filename>'
+    def _path_from_key(self, key, depth, filename=None):
+        """Return the path at the given depth: '<xx>/.../<filename>'
 
-        '<xx>/<yy>' are the first 4 characters of the key (the file's hash).
-        The filename defaults to the key.
+        Each directory is the next 2 characters of the key (the file's hash):
+        'deadbeef' gives 'deadbeef', 'de/deadbeef' or 'de/ad/deadbeef'
+        for a depth of 0, 1 or 2. The filename defaults to the key.
         """
-        directory = os.path.join(key[:2], key[2:4])
-        return os.path.join(directory, filename or key)
+        directories = [key[i * 2 : i * 2 + 2] for i in range(depth)]
+        return os.path.join(*directories, filename or key)
 
 
 class AttachmentFileLikeAdapter:
