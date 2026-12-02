@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-07-23 11:25+0000\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.10.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: image_tag_environment
 #: model:ir.model,name:image_tag_environment.model_image_tag
@@ -34,7 +34,7 @@ msgstr "Nome tecnico"
 #. module: image_tag_environment
 #: model:ir.model.fields,help:image_tag_environment.field_image_tag__tech_name
 msgid "Unique name for technical purposes."
-msgstr ""
+msgstr "Nome univoco per fini tecnici."
 
 #~ msgid "Unique name for technical purposes. Eg: server env keys."
 #~ msgstr "Nome univoco per motivi tecnici. Es: chiavi server ambiente."
