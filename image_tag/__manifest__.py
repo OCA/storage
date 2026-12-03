@@ -5,11 +5,11 @@
     "name": "Image Tag",
     "summary": """
         Image tag model""",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV,Akretion,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/storage",
-    "depends": ["server_environment"],
+    "depends": ["base"],
     "data": [
         "security/res_groups.xml",
         "security/image_tag.xml",
