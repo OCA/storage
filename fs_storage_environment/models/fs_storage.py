@@ -11,7 +11,7 @@ _logger = logging.getLogger(__name__)
 
 class FSStorage(models.Model):
     _name = "fs.storage"
-    _inherit = ["fs.storage", "server.env.mixin"]
+    _inherit = ["fs.storage", "server.env.mixin"]  # noqa: RUF012
 
     _server_env_section_name_field = "code"
 
