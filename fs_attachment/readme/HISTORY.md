@@ -1,3 +1,10 @@
+## 18.0.2.2.6 (2026-12-04)
+
+### Bugfixes
+
+- Fix a 500 error when downloading an attachment stored in a filesystem storage that has no mimetype: fall back to the default mimetype, as core does for attachments in the filestore. ([#684](https://github.com/OCA/storage/issues/684))
+
+
 ## 18.0.2.2.5 (2026-12-01)
 
 ### Features
