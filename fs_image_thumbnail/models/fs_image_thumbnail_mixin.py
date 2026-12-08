@@ -41,6 +41,15 @@ class FsImageThumbnailMixin(models.AbstractModel):
         required=True,
         ondelete="cascade",
     )
+    source_checksum = fields.Char(
+        "Source checksum",
+        size=40,
+        readonly=True,
+        help="Checksum of the source image when the thumbnail was generated.\n"
+        "It is compared with the current checksum of the attachment: a "
+        "different (or empty) value means the thumbnail is outdated and must "
+        "be generated again.",
+    )
     name = fields.Char(
         compute="_compute_name",
         store=True,
@@ -130,6 +139,7 @@ class FsImageThumbnailMixin(models.AbstractModel):
             "size_y": size_y,
             "base_name": base_name,
             "attachment_id": image.attachment.id,
+            "source_checksum": image.attachment.checksum,
         }
 
     @api.model
@@ -181,7 +191,18 @@ class FsImageThumbnailMixin(models.AbstractModel):
         :return: a recordset of thumbnail images
         """
         domain = self._get_existing_thumbnail_domain(*images, base_name=base_name)
-        return self.search(domain)
+        thumbnails = self.search(domain)
+        # A thumbnail is only valid while the source image has not changed: the
+        # checksum stored at generation time is compared with the current one.
+        checksums = {
+            image.attachment.id: image.attachment.checksum
+            for image in images
+            if image.attachment
+        }
+        return thumbnails.filtered(
+            lambda thumbnail: thumbnail.source_checksum
+            and thumbnail.source_checksum == checksums.get(thumbnail.attachment_id.id)
+        )
 
     @api.model
     def get_or_create_thumbnails(
