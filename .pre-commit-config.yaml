@@ -1,7 +1,6 @@
 exclude: |
   (?x)
   # NOT INSTALLABLE ADDONS
-  ^fs_file/|
   ^fs_folder_demo/|
   ^fs_folder_ms_drive/|
   ^fs_folder_webdav/|
