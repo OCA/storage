@@ -6,59 +6,78 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fs_attachment_s3
 #: model:ir.model,name:fs_attachment_s3.model_ir_attachment
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: fs_attachment_s3
 #: model:ir.model,name:fs_attachment_s3.model_fs_storage
+#, fuzzy
 msgid "FS Storage"
-msgstr ""
+msgstr "Almacenamento FS"
 
 #. module: fs_attachment_s3
 #: model:ir.model,name:fs_attachment_s3.model_fs_file_gc
+#, fuzzy
 msgid "Filesystem storage file garbage collector"
 msgstr ""
+"Recolector de lixo de ficheiros de almacenamento do sistema de ficheiros"
 
 #. module: fs_attachment_s3
 #: model:ir.model.fields,help:fs_attachment_s3.field_fs_storage__s3_uses_signed_url_for_x_sendfile
+#, fuzzy
 msgid ""
 "If checked, the storage will use signed URLs for attachments when using "
 "X-Accel-Redirect. This is useful for S3 storage where the file path is not "
 "directly accessible without authentication."
 msgstr ""
+"Se está marcada, o almacenamento usará URL asinadas para os anexos cando se "
+"use X-Accel-Redirect. Isto é útil para o almacenamento S3, onde a ruta do "
+"ficheiro non é accesíbel directamente sen autenticación."
 
 #. module: fs_attachment_s3
 #: model:ir.model.fields,field_description:fs_attachment_s3.field_fs_storage__s3_signed_url_expiration
+#, fuzzy
 msgid "Signed URL Expiration (seconds)"
-msgstr ""
+msgstr "Caducidade da URL asinada (segundos)"
 
 #. module: fs_attachment_s3
 #. odoo-python
 #: code:addons/fs_attachment_s3/upgrades/16.0.3.0.0/post-update.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The 'fs_attachment_s3_environment' module is not available. It is required "
 "to preserve the server environment managed fields of 'fs.storage'. Make it "
 "available on the addons path before upgrading 'fs_attachment_s3'."
 msgstr ""
+"O módulo 'fs_attachment_s3_environment' non está dispoñible. É necesario "
+"para preservar os campos xestionados pola contorna do servidor de "
+"'fs.storage'. Ponlo dispoñible na ruta de addons antes de actualizar "
+"'fs_attachment_s3'."
 
 #. module: fs_attachment_s3
 #: model:ir.model.fields,help:fs_attachment_s3.field_fs_storage__s3_signed_url_expiration
+#, fuzzy
 msgid ""
 "The expiration time for the signed URL in seconds. Default is 30 seconds."
 msgstr ""
+"O tempo de caducidade da URL asinada en segundos. O predeterminado son 30 "
+"segundos."
 
 #. module: fs_attachment_s3
 #: model:ir.model.fields,field_description:fs_attachment_s3.field_fs_storage__s3_uses_signed_url_for_x_sendfile
+#, fuzzy
 msgid "Use signed URL for X-Accel-Redirect"
-msgstr ""
+msgstr "Usar URL asinada para X-Accel-Redirect"
