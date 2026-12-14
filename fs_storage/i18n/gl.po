@@ -6,107 +6,120 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fs_storage
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_storage_form_view
+#, fuzzy
 msgid "Available options"
-msgstr ""
+msgstr "Opcións dispoñibles"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__options_properties
+#, fuzzy
 msgid "Available properties"
-msgstr ""
+msgstr "Propiedades dispoñibles"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Calling fs.storage.%(reason)s is not allowed in a safe_eval context."
-msgstr ""
+msgstr "Non se permite chamar a fs.storage.%(reason)s nun contexto safe_eval."
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__check_connection_method
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__check_connection_method
+#, fuzzy
 msgid "Check Connection Method"
-msgstr ""
+msgstr "Método de comprobación da conexión"
 
 #. module: fs_storage
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_test_connection_form_view
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Connection Test Failed!"
-msgstr ""
+msgstr "Erro na proba de conexión!"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Connection Test Succeeded!"
-msgstr ""
+msgstr "Proba de conexión correcta!"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Create Marker file"
-msgstr ""
+msgstr "Crear ficheiro marcador"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__create_uid
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__create_date
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__options_protocol
+#, fuzzy
 msgid "Describes Protocol"
-msgstr ""
+msgstr "Descrición do protocolo"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__directory_path
+#, fuzzy
 msgid "Directory Path"
-msgstr ""
+msgstr "Ruta do directorio"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__display_name
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: fs_storage
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_storage_form_view
+#, fuzzy
 msgid "Enter you fsspec options here."
-msgstr ""
+msgstr "Introduza aquí as súas opcións de fsspec."
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Everything seems properly set up!"
-msgstr ""
+msgstr "Todo parece estar configurado correctamente!"
 
 #. module: fs_storage
 #: model:ir.actions.act_window,name:fs_storage.act_open_fs_storage_view
@@ -115,101 +128,125 @@ msgstr ""
 #: model:ir.ui.menu,name:fs_storage.menu_storage
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_storage_form_view
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_storage_search_view
+#, fuzzy
 msgid "FS Storage"
-msgstr ""
+msgstr "Almacenamento FS"
 
 #. module: fs_storage
 #: model:ir.actions.act_window,name:fs_storage.act_open_fs_test_connection_view
+#, fuzzy
 msgid "FS Test Connection"
-msgstr ""
+msgstr "Proba de conexión FS"
 
 #. module: fs_storage
 #: model:ir.model,name:fs_storage.model_fs_test_connection
+#, fuzzy
 msgid "FS Test Connection Wizard"
-msgstr ""
+msgstr "Asistente de proba de conexión FS"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__id
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__is_cacheable
+#, fuzzy
 msgid ""
 "If True, once instantiated, the filesystem will be cached and reused.\n"
 "By default, the filesystem is cacheable but in some cases, like when using OAuth2 authentication, the filesystem cannot be cached because it depends on the user and the token can change.\n"
 "In this case, you can set this field to False to avoid caching the filesystem."
 msgstr ""
+"Se é True, unha vez instanciado, o sistema de ficheiros almacenarase na "
+"caché e reutilizarase.\n"
+"De xeito predeterminado, o sistema de ficheiros pódese almacenar na caché, "
+"pero nalgúns casos, como ao usar autenticación OAuth2, non se pode almacenar "
+"na caché porque depende do usuario e o token pode cambiar.\n"
+"Neste caso, pode establecer este campo en False para evitar almacenar o "
+"sistema de ficheiros na caché."
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__is_cacheable
+#, fuzzy
 msgid "Is Cacheable"
-msgstr ""
+msgstr "É almacenable na caché"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__json_options
+#, fuzzy
 msgid "Json Options"
-msgstr ""
+msgstr "Opcións JSON"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage____last_update
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__write_uid
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__write_date
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "List File"
-msgstr ""
+msgstr "Listar ficheiro"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__options
+#, fuzzy
 msgid "Options"
-msgstr ""
+msgstr "Opcións"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__protocol
+#, fuzzy
 msgid "Protocol"
-msgstr ""
+msgstr "Protocolo"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__protocol_descr
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_storage_form_view
+#, fuzzy
 msgid "Protocol Descr"
-msgstr ""
+msgstr "Descr. do protocolo"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__directory_path
+#, fuzzy
 msgid "Relative path to the directory to store the file"
-msgstr ""
+msgstr "Ruta relativa ao directorio para almacenar o ficheiro"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_storage__eval_options_from_env
+#, fuzzy
 msgid "Resolve env vars"
-msgstr ""
+msgstr "Resolver as variables de contorno"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__eval_options_from_env
+#, fuzzy
 msgid ""
 "Resolve options values starting with $ from environment variables. e.g\n"
 "            {\n"
@@ -217,22 +254,35 @@ msgid ""
 "            }\n"
 "            "
 msgstr ""
+"Resolva os valores das opcións que comezan por $ a partir de variables de "
+"contorno. p.ex\n"
+"            {\n"
+"                \"endpoint_url\": \"$AWS_ENDPOINT_URL\",\n"
+"            }\n"
+"            "
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__check_connection_method
+#, fuzzy
 msgid ""
 "Set a method if you want the connection to remote to be checked every time the storage is used, in order to remove the obsolete connection from the cache.\n"
 "* Create Marker file : Create a file on remote and check it exists\n"
 "* List File : List all files from root directory"
 msgstr ""
+"Estableza un método se quere que se comprobe a conexión co remoto cada vez "
+"que se use o almacenamento, co fin de retirar do caché a conexión obsoleta.\n"
+"* Crear ficheiro marcador: cree un ficheiro no remoto e comprobe que existe\n"
+"* Listar ficheiros: liste todos os ficheiros do directorio raíz"
 
 #. module: fs_storage
 #: model:ir.model.fields,field_description:fs_storage.field_fs_test_connection__storage_id
+#, fuzzy
 msgid "Storage"
-msgstr ""
+msgstr "Almacenamento"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__code
+#, fuzzy
 msgid ""
 "Technical code used to identify the storage backend into the code.This code "
 "must be unique. This code is used for example to define the storage backend "
@@ -240,47 +290,60 @@ msgid ""
 "'ir_attachment.storage.force.database' when the module 'fs_attachment' is "
 "installed."
 msgstr ""
+"Código técnico utilizado para identificar o servidor de almacenamento no "
+"código. Este código debe ser único. Este código utilízase, por exemplo, para "
+"definir o servidor de almacenamento para gardar os anexos mediante o "
+"parámetro de configuración \"ir_attachment.storage.force.database\" cando se "
+"instala o módulo \"fs_attachment\"."
 
 #. module: fs_storage
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_test_connection_form_view
+#, fuzzy
 msgid "Test Connection"
-msgstr ""
+msgstr "Probar conexión"
 
 #. module: fs_storage
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_storage_form_view
 #: model_terms:ir.ui.view,arch_db:fs_storage.fs_test_connection_form_view
+#, fuzzy
 msgid "Test connection"
-msgstr ""
+msgstr "Probar a conexión"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/upgrades/16.0.2.0.0/post-update.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The 'fs_storage_environment' module is not available. It is required to "
 "preserve the server environment managed fields of 'fs.storage'. Make it "
 "available on the addons path before upgrading 'fs_storage'."
 msgstr ""
+"O módulo 'fs_storage_environment' non está dispoñible. É necesario para "
+"conservar os campos xestionados polo contorno do servidor de 'fs.storage'. "
+"Faga que estea dispoñible na ruta de addons antes de actualizar 'fs_storage'."
 
 #. module: fs_storage
 #: model:ir.model.constraint,message:fs_storage.constraint_fs_storage_code_uniq
+#, fuzzy
 msgid "The code must be unique"
-msgstr ""
+msgstr "O código ten que ser único"
 
 #. module: fs_storage
 #. odoo-python
 #: code:addons/fs_storage/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The options must be a valid JSON"
-msgstr ""
+msgstr "As opcións teñen que estar definidas nun JSON válido"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__json_options
+#, fuzzy
 msgid "The options used to initialize the filesystem.\n"
-msgstr ""
+msgstr "As opcións utilizadas para inicializar o sistema de ficheiros.\n"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__options
+#, fuzzy
 msgid ""
 "The options used to initialize the filesystem.\n"
 "This is a JSON field that depends on the protocol used.\n"
@@ -296,12 +359,33 @@ msgid ""
 "For more information, please refer to the fsspec documentation:\n"
 "https://filesystem-spec.readthedocs.io/en/latest/api.html#built-in-implementations"
 msgstr ""
+"As opcións utilizadas para inicializar o sistema de ficheiros.\n"
+"Este é un campo JSON que depende do protocolo utilizado.\n"
+"Por exemplo, para o protocolo sftp, pode fornecer o seguinte:\n"
+"{\n"
+"    'host': 'my.sftp.server',\n"
+"    'ssh_kwrags': {\n"
+"        'username': 'myuser',\n"
+"        'password': 'mypassword',\n"
+"        'port': 22,\n"
+"    }\n"
+"}\n"
+"Para máis información, consulte a documentación de fsspec:\n"
+"https://filesystem-spec.readthedocs.io/en/latest/api.html#built-in-"
+"implementations"
 
 #. module: fs_storage
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__options_protocol
 #: model:ir.model.fields,help:fs_storage.field_fs_storage__protocol
+#, fuzzy
 msgid ""
 "The protocol used to access the content of filesystem.\n"
 "This list is the one supported by the fsspec library (see https://filesystem-spec.readthedocs.io/en/latest). A filesystem protocolis added by default and refers to the odoo local filesystem.\n"
 "Pay attention that according to the protocol, some options must beprovided through the options field."
 msgstr ""
+"O protocolo utilizado para acceder ao contido do sistema de ficheiros.\n"
+"Esta lista é a admitida pola biblioteca fsspec (ver https://filesystem-"
+"spec.readthedocs.io/en/latest). Engádese por defecto un protocolo de sistema "
+"de ficheiros que se refire ao sistema de ficheiros local de odoo.\n"
+"Teña en conta que, segundo o protocolo, algunhas opcións deben fornecerse a "
+"través do campo de opcións."
