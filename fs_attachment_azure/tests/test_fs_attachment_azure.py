@@ -6,7 +6,7 @@ import datetime
 import time
 from contextlib import contextmanager
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 from urllib.parse import parse_qsl
 
 from adlfs import AzureBlobFileSystem
@@ -127,6 +127,31 @@ class TestFSAttachementAzure(TestFSAttachmentAzureCommon):
                 **vals,
             }
         )
+
+    def test_is_azure_storage(self):
+        """An "az" storage is Azure, although adlfs registers itself as "abfs".
+
+        The filesystem of the storage is not used, as getting it checks the
+        connection to the storage.
+        """
+        memory_backend = self.env["fs.storage"].create(
+            {"name": "Memory Storage", "protocol": "memory", "code": "memory"}
+        )
+        with patch.object(
+            type(self.azure_backend),
+            "fs",
+            new_callable=PropertyMock,
+            side_effect=AssertionError("The filesystem must not be used"),
+        ):
+            self.assertTrue(self.azure_backend.is_azure_storage)
+            self.assertFalse(memory_backend.is_azure_storage)
+
+    def test_fs_use_x_sendfile_azure(self):
+        """Azure attachments are served with X-Accel-Redirect when enabled."""
+        with patch.object(AzureBlobFileSystem, "do_connect", _fake_do_connect_identity):
+            self.assertFalse(self.fake_attachment_azure._fs_use_x_sendfile())
+            self.azure_backend.use_x_sendfile_to_serve_internal_url = True
+            self.assertTrue(self.fake_attachment_azure._fs_use_x_sendfile())
 
     def test_get_x_sendfile_path_azure(self):
         """Test the X-Accel-Redirect path generation."""
