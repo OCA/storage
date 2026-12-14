@@ -6,130 +6,156 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fs_attachment
 #: model:ir.model,name:fs_attachment.model_ir_attachment
 #: model_terms:ir.ui.view,arch_db:fs_attachment.fs_storage_form_view
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: fs_attachment
 #: model_terms:ir.ui.view,arch_db:fs_attachment.fs_storage_form_view
+#, fuzzy
 msgid "Attachment's Url"
-msgstr ""
+msgstr "URL do anexo"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__autovacuum_gc
+#, fuzzy
 msgid "Autovacuum Garbage Collection"
-msgstr ""
+msgstr "Recollida automática de lixo"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__base_url
+#, fuzzy
 msgid "Base Url"
-msgstr ""
+msgstr "URL base"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__base_url_for_files
+#, fuzzy
 msgid "Base Url For Files"
-msgstr ""
+msgstr "URL base para ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: fs_attachment
 #: model:ir.model,name:fs_attachment.model_fs_storage
+#, fuzzy
 msgid "FS Storage"
-msgstr ""
+msgstr "Almacenamento FS"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__field_ids
+#, fuzzy
 msgid "Field"
-msgstr ""
+msgstr "Campo"
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Field %(field)s already stored in another FS storage ('%(other_storage)s')"
 msgstr ""
+"Campo %(field)s xa almacenado noutro almacenamento FS ('%(other_storage)s')"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__field_xmlids
+#, fuzzy
 msgid "Field Xmlids"
-msgstr ""
+msgstr "Xmlids do campo"
 
 #. module: fs_attachment
 #: model:ir.model,name:fs_attachment.model_ir_model_fields
+#, fuzzy
 msgid "Fields"
-msgstr ""
+msgstr "Campos"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_attachment__fs_filename
+#, fuzzy
 msgid "File Name into the filesystem storage"
-msgstr ""
+msgstr "Nome de ficheiro no almacenamento do sistema de ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model,name:fs_attachment.model_ir_binary
+#, fuzzy
 msgid "File streaming helper model for controllers"
-msgstr ""
+msgstr "Modelo de axuda para a transmisión de ficheiros para controladores"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_attachment__fs_storage_id
+#, fuzzy
 msgid "Filesystem Storage"
-msgstr ""
+msgstr "Almacenamento do sistema de ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_attachment__fs_storage_code
+#, fuzzy
 msgid "Filesystem Storage Code"
-msgstr ""
+msgstr "Código do almacenamento do sistema de ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_attachment__fs_url
+#, fuzzy
 msgid "Filesystem URL"
-msgstr ""
+msgstr "URL do sistema de ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_attachment__fs_url_path
+#, fuzzy
 msgid "Filesystem URL Path"
-msgstr ""
+msgstr "Ruta URL do sistema de ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model,name:fs_attachment.model_fs_file_gc
+#, fuzzy
 msgid "Filesystem storage file garbage collector"
 msgstr ""
+"Recolector de lixo de ficheiros de almacenamento do sistema de ficheiros"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__force_db_for_default_attachment_rules
+#, fuzzy
 msgid "Force Db For Default Attachment Rules"
-msgstr ""
+msgstr "Forzar Db para as regras de anexos predeterminadas"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__use_x_sendfile_to_serve_internal_url
+#, fuzzy
 msgid ""
 "If checked and odoo is behind a proxy that supports x-sendfile, the content "
 "served by the attachment's internal URL will be servedby the proxy using the"
@@ -138,9 +164,16 @@ msgid ""
 "avoid to serve files from odoo and therefore to avoid to load the odoo "
 "process. "
 msgstr ""
+"Se está marcado e odoo está detrás dun servidor que admite x-sendfile, o "
+"contido servido pola URL interna do anexo será servido polo proxy usando "
+"fs_url se está definido. Se non, o ficheiro será servido por odoo, que "
+"transmitirá o contido lido desde o almacenamento do sistema de ficheiros. "
+"Esta opción é útil para evitar servir ficheiros desde odoo e, polo tanto, "
+"evitar cargar o proceso de odoo. "
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__autovacuum_gc
+#, fuzzy
 msgid ""
 "If checked, the autovacuum of the garbage collection will be automatically "
 "executed when the storage is used to store attachments. Sometime, the "
@@ -148,9 +181,15 @@ msgid ""
 "systems (like a website). In such case, records in the fs.file.gc table must"
 " be manually processed."
 msgstr ""
+"Se está marcada, o autovacío da recollida de lixo executarase "
+"automaticamente cando o almacenamento se utilice para gardar anexos. Ás "
+"veces, o autovacío debe evitarse cando os ficheiros do almacenamento son "
+"referenciados por outros sistemas (como un sitio web). Nese caso, os "
+"rexistros da táboa fs.file.gc deben procesarse manualmente."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__optimizes_directory_path
+#, fuzzy
 msgid ""
 "If checked, the directory path will be optimized to avoid too much files "
 "into the same directory. This options is used when the storage is used to "
@@ -159,9 +198,17 @@ msgid ""
 "properties will be stored in the same directory, avoiding overcrowding in "
 "the root directory and optimizing access times."
 msgstr ""
+"Se se marca, a ruta do directorio optimizarase para evitar demasiados "
+"ficheiros no mesmo directorio. Esta opción utilízase cando o almacenamento "
+"se utiliza para almacenar anexos. Dependendo do almacenamento, esta opción "
+"pode ignorarse. É útil para o almacenamento baseado en ficheiros reais. "
+"Deste xeito, os ficheiros con propiedades similares almacenaranse no mesmo "
+"directorio, evitando a saturación do directorio raíz e optimizando os tempos "
+"de acceso."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__use_filename_obfuscation
+#, fuzzy
 msgid ""
 "If checked, the filename will be obfuscated. This option is useful to avoid "
 "to expose sensitive information trough the URL or in the remote storage. The"
@@ -170,164 +217,215 @@ msgid ""
 " is used to store files that are referenced by other systems (like a "
 "website) where the filename is important for SEO."
 msgstr ""
+"Se está marcada, o nome do ficheiro será ofuscado. Esta opción é útil para "
+"evitar expoñer información sensíbel a través da URL ou no almacenamento "
+"remoto. A ofuscación realízase utilizando un hash do nome do ficheiro. O "
+"nome orixinal do ficheiro almacénase nos metadatos do anexo. A ofuscación "
+"debe evitarse se o almacenamento se utiliza para almacenar ficheiros que son "
+"referenciados por outros sistemas (como un sitio web) onde o nome do "
+"ficheiro é importante para o SEO."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__use_as_default_for_attachments
+#, fuzzy
 msgid "If checked, this storage will be used to store all the attachments "
 msgstr ""
+"Se se marca, este almacenamento utilizarase para almacenar todos os anexos "
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_model_fields__storage_id
+#, fuzzy
 msgid ""
 "If specified, all attachments linked to this field will be stored in the "
 "provided storage."
 msgstr ""
+"Se se especifica, todos os anexos vinculados a este campo gardaranse no "
+"almacenamento proporcionado."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_model__storage_id
+#, fuzzy
 msgid ""
 "If specified, all attachments linked to this model will be stored in the "
 "provided storage."
 msgstr ""
+"Se se especifica, todos os anexos vinculados a este modelo almacenaranse no "
+"almacenamento proporcionado."
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_attachment__internal_url
+#, fuzzy
 msgid "Internal URL"
-msgstr ""
+msgstr "URL interna"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__is_directory_path_in_url
+#, fuzzy
 msgid "Is Directory Path In Url"
-msgstr ""
+msgstr "Está a ruta do directorio na URL"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__field_ids
+#, fuzzy
 msgid ""
 "List of fields such as attachments linked to one of these fields will be "
 "stored in this storage. NB: If the attachment is linked to a field that is "
 "in one FS storage, and the related model is in another FS storage, we will "
 "store it into the storage linked to the resource field."
 msgstr ""
+"A lista de campos, como os anexos vinculados a un destes campos, "
+"almacenarase neste almacén. Nota: se o anexo está vinculado a un campo que "
+"se atopa nun almacén FS, e o modelo relacionado atópase noutro almacén FS, "
+"almacenarémolo no almacén vinculado ao campo de recurso."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__field_xmlids
+#, fuzzy
 msgid ""
 "List of fields xml ids such as attachments linked to one of these fields "
 "will be stored in this storage. NB: If the attachment is linked to a field "
 "that is in one FS storage, and the related model is in another FS storage, "
 "we will store it into the storage linked to the resource field."
 msgstr ""
+"Lista de campos xml ids, como os anexos vinculados a un destes campos, "
+"almacenaranse neste almacenamento. NB: se o anexo está vinculado a un campo "
+"que se atopa nun almacenamento FS, e o modelo relacionado atópase noutro "
+"almacenamento FS, almacenarémolo no almacenamento vinculado ao campo de "
+"recurso."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__model_ids
+#, fuzzy
 msgid ""
 "List of models such as attachments linked to one of these models will be "
 "stored in this storage."
 msgstr ""
+"A lista de modelos, así como os anexos vinculados a un destes modelos, "
+"almacenaranse neste almacén."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__model_xmlids
+#, fuzzy
 msgid ""
 "List of models xml ids such as attachments linked to one of these models "
 "will be stored in this storage."
 msgstr ""
+"Lista de modelos xml ids, como os ficheiros adxuntos vinculados a un destes "
+"modelos, almacenaranse neste almacenamento."
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__model_ids
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Model %(model)s already stored in another FS storage ('%(other_storage)s')"
 msgstr ""
+"O modelo %(model)s xa está almacenado noutro almacén FS ('%(other_storage)s')"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__model_xmlids
+#, fuzzy
 msgid "Model Xmlids"
-msgstr ""
+msgstr "Modelo Xmlids"
 
 #. module: fs_attachment
 #: model:ir.model,name:fs_attachment.model_ir_model
+#, fuzzy
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__is_directory_path_in_url
+#, fuzzy
 msgid ""
 "Normally the directory_path is for internal usage. If this flag is enabled "
 "the path will be used to compute the public URL."
 msgstr ""
+"Normalmente directory_path é para uso interno. Se se activa esta opción, a "
+"ruta utilizarase para calcular a URL pública."
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/ir_attachment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Only administrators can execute this action."
-msgstr ""
+msgstr "Só os administradores poden executar esta acción."
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Only one storage can be used as default for attachments"
-msgstr ""
+msgstr "Só se pode utilizar un almacenamento predeterminado para os anexos"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__optimizes_directory_path
+#, fuzzy
 msgid "Optimizes Directory Path"
-msgstr ""
+msgstr "Optimiza a ruta do directorio"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_model__storage_id
 #: model:ir.model.fields,field_description:fs_attachment.field_ir_model_fields__storage_id
+#, fuzzy
 msgid "Storage"
-msgstr ""
+msgstr "Almacenamento"
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/ir_attachment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Storage '%s' is disabled (see environment configuration)."
 msgstr ""
+"O almacenamento '%s' está desactivado (véxase a configuración da contorna)."
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__fs_storage_code
+#, fuzzy
 msgid "Storage Code"
-msgstr ""
+msgstr "Código de almacenamento"
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/ir_attachment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Storages are disabled (see environment configuration)."
 msgstr ""
+"Os almacenamentos están desactivados (véxase a configuración da contorna)."
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_file_gc__store_fname
+#, fuzzy
 msgid "Stored Filename"
-msgstr ""
+msgstr "Nome do ficheiro almacenado"
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_attachment__fs_storage_code
+#, fuzzy
 msgid ""
 "Technical code used to identify the storage backend into the code.This code "
 "must be unique. This code is used for example to define the storage backend "
@@ -335,83 +433,109 @@ msgid ""
 "'ir_attachment.storage.force.database' when the module 'fs_attachment' is "
 "installed."
 msgstr ""
+"Código técnico utilizado para identificar o servidor de almacenamento no "
+"código. Este código debe ser único. Este código utilízase, por exemplo, para "
+"definir o servidor de almacenamento para gardar os anexos mediante o "
+"parámetro de configuración \"ir_attachment.storage.force.database\" cando se "
+"instala o módulo \"fs_attachment\"."
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/upgrades/16.0.3.0.0/post-update.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The 'fs_attachment_environment' module is not available. It is required to "
 "preserve the server environment managed fields of 'fs.storage'. Make it "
 "available on the addons path before upgrading 'fs_attachment'."
 msgstr ""
+"O módulo 'fs_attachment_environment' non está dispoñible. É necesario para "
+"preservar os campos xestionados pola contorna do servidor de 'fs.storage'. "
+"Ponlo dispoñible na ruta de addons antes de actualizar 'fs_attachment'."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_attachment__fs_url
+#, fuzzy
 msgid "The URL to access the file from the filesystem storage."
 msgstr ""
+"A URL para acceder ao ficheiro desde o almacenamento do sistema de ficheiros."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_attachment__internal_url
+#, fuzzy
 msgid "The URL to access the file from the server."
-msgstr ""
+msgstr "A URL para acceder ao ficheiro desde o servidor."
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The force_db_for_default_attachment_rules can only be set if the storage is "
 "used as default for attachments."
 msgstr ""
+"A opción force_db_for_default_attachment_rules só se pode establecer se o "
+"almacenamento se utiliza como predeterminado para os anexos."
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/fs_storage.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The force_db_for_default_attachment_rules is not a valid python dict."
-msgstr ""
+msgstr "O force_db_for_default_attachment_rules non é un dict de Python válido."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_attachment__fs_filename
+#, fuzzy
 msgid ""
 "The name of the file in the filesystem storage.To preserve the mimetype and "
 "the meaning of the filenamethe filename is computed from the name and the "
 "extension"
 msgstr ""
+"O nome do ficheiro no almacenamento do sistema de ficheiros. Para preservar "
+"o mimetype e o significado do ficheiro, o nome de ficheiro calcúlase a "
+"partir do nome e da extensión"
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_attachment__fs_url_path
+#, fuzzy
 msgid "The path to access the file from the filesystem storage."
 msgstr ""
+"A ruta para acceder ao ficheiro desde o almacenamento do sistema de "
+"ficheiros."
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_ir_attachment__fs_storage_id
+#, fuzzy
 msgid "The storage where the file is stored."
-msgstr ""
+msgstr "O almacenamento onde se garda o ficheiro."
 
 #. module: fs_attachment
 #: model:ir.model.constraint,message:fs_attachment.constraint_fs_file_gc_store_fname_uniq
+#, fuzzy
 msgid "The stored filename must be unique!"
-msgstr ""
+msgstr "O nome de ficheiro almacenado debe ser único!"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__use_as_default_for_attachments
+#, fuzzy
 msgid "Use As Default For Attachments"
-msgstr ""
+msgstr "Usar como predeterminado para anexos"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__use_filename_obfuscation
+#, fuzzy
 msgid "Use Filename Obfuscation"
-msgstr ""
+msgstr "Usar a ofuscación do nome de ficheiro"
 
 #. module: fs_attachment
 #: model:ir.model.fields,field_description:fs_attachment.field_fs_storage__use_x_sendfile_to_serve_internal_url
+#, fuzzy
 msgid "Use X-Sendfile To Serve Internal Url"
-msgstr ""
+msgstr "Usar X-Sendfile para servir URL internas"
 
 #. module: fs_attachment
 #: model:ir.model.fields,help:fs_attachment.field_fs_storage__force_db_for_default_attachment_rules
+#, fuzzy
 msgid ""
 "When storing attachments in an external storage, storage may be slow.If the storage is used to store odoo attachments by default, this could lead to a bad user experience since small images  (128, 256) are used in Odoo in list / kanban views. We want them to be fast to read.This field allows to force the store of some attachments in the odoo database. The value is a dict Where the key is the beginning of the mimetype to configure and the value is the limit in size below which attachments are kept in DB. 0 means no limit.\n"
 "Default configuration means:\n"
@@ -419,12 +543,28 @@ msgid ""
 "* application/javascript are stored in database whatever their size \n"
 "* text/css are stored in database whatever their size"
 msgstr ""
+"Ao almacenar anexos nun almacenamento externo, o almacenamento pode ser "
+"lento. Se o almacenamento se usa para gardar anexos de odoo de forma "
+"predeterminada, isto pode provocar unha mala experiencia de usuario, xa que "
+"en Odoo se usan imaxes pequenas (128, 256) nas vistas de lista / kanban. "
+"Queremos que se lean rápido. Este campo permite forzar o almacenamento "
+"dalgúns anexos na base de datos de odoo. O valor é un dict onde a clave é o "
+"inicio do mimetype a configurar e o valor é o límite de tamaño por baixo do "
+"cal os anexos se manteñen na BD. 0 significa sen límite.\n"
+"A configuración predeterminada significa:\n"
+"* os mimetypes de imaxes (image/png, image/jpeg, ...) por baixo de 50 KB "
+"almacénanse na base de datos\n"
+"* application/javascript almacénase na base de datos calquera que sexa o seu "
+"tamaño \n"
+"* text/css almacénase na base de datos calquera que sexa o seu tamaño"
 
 #. module: fs_attachment
 #. odoo-python
 #: code:addons/fs_attachment/models/ir_attachment.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You can't write on multiple attachments with different mimetypes at the same"
 " time."
 msgstr ""
+"Non se pode escribir en varios anexos con diferentes tipos mime ao mesmo "
+"tempo."
