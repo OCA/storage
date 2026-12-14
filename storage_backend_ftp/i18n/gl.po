@@ -6,117 +6,140 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__backend_type
+#, fuzzy
 msgid "Backend Type"
-msgstr ""
+msgstr "Tipo de servidor"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__backend_type_env_default
+#, fuzzy
 msgid "Backend Type Env Default"
-msgstr ""
+msgstr "Tipo de servidor da contorna predeterminado"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_encryption__tls_explicit
+#, fuzzy
 msgid "Explicit FTP over TLS"
-msgstr ""
+msgstr "FTP explícito sobre TLS"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__backend_type__ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_encryption__ftp
 #: model_terms:ir.ui.view,arch_db:storage_backend_ftp.storage_backend_view_form
+#, fuzzy
 msgid "FTP"
-msgstr ""
+msgstr "FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_encryption
+#, fuzzy
 msgid "FTP Encryption method"
-msgstr ""
+msgstr "Método de cifrado FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_server
+#, fuzzy
 msgid "FTP Host"
-msgstr ""
+msgstr "Servidor FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_login
+#, fuzzy
 msgid "FTP Login"
-msgstr ""
+msgstr "Usuario FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_passive
+#, fuzzy
 msgid "FTP Passive"
-msgstr ""
+msgstr "FTP pasivo"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_password
+#, fuzzy
 msgid "FTP Password"
-msgstr ""
+msgstr "Contrasinal FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_port
+#, fuzzy
 msgid "FTP Port"
-msgstr ""
+msgstr "Porto FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,field_description:storage_backend_ftp.field_storage_backend__ftp_security
+#, fuzzy
 msgid "FTP security option"
-msgstr ""
+msgstr "Opción de seguridade FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_encryption__tls
+#, fuzzy
 msgid "Implicit FTP over TLS"
-msgstr ""
+msgstr "FTP implícito sobre TLS"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields,help:storage_backend_ftp.field_storage_backend__ftp_login
+#, fuzzy
 msgid "Login to connect to ftp server"
-msgstr ""
+msgstr "Usuario para conectar co servidor FTP"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__none
+#, fuzzy
 msgid "None"
-msgstr ""
+msgstr "Ningún"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__sslv2
+#, fuzzy
 msgid "SSLv2"
-msgstr ""
+msgstr "SSLv2"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__sslv23
+#, fuzzy
 msgid "SSLv23"
-msgstr ""
+msgstr "SSLv23"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__sslv3
+#, fuzzy
 msgid "SSLv3"
-msgstr ""
+msgstr "SSLv3"
 
 #. module: storage_backend_ftp
 #: model:ir.model,name:storage_backend_ftp.model_storage_backend
+#, fuzzy
 msgid "Storage Backend"
-msgstr ""
+msgstr "Servidor de almacenamento"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__tlsv1
+#, fuzzy
 msgid "TLS"
-msgstr ""
+msgstr "TLS"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__tlsv1_1
+#, fuzzy
 msgid "TLSv1_1"
-msgstr ""
+msgstr "TLSv1_1"
 
 #. module: storage_backend_ftp
 #: model:ir.model.fields.selection,name:storage_backend_ftp.selection__storage_backend__ftp_security__tlsv1_2
+#, fuzzy
 msgid "TLSv1_2"
-msgstr ""
+msgstr "TLSv1_2"
