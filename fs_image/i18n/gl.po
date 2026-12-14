@@ -6,107 +6,118 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.esm.js:0
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Alt Text"
-msgstr ""
+msgstr "Texto Alt"
 
 #. module: fs_image
 #: model:ir.model.fields,field_description:fs_image.field_ir_attachment__alt_text
+#, fuzzy
 msgid "Alternative Text"
-msgstr ""
+msgstr "Texto alternativo"
 
 #. module: fs_image
 #: model:ir.model.fields,help:fs_image.field_ir_attachment__alt_text
+#, fuzzy
 msgid "Alternative text for the image. Only used for images on a website."
 msgstr ""
+"Texto alternativo para a imaxe. Só se utiliza para imaxes dun sitio web."
 
 #. module: fs_image
 #: model:ir.model,name:fs_image.model_ir_attachment
+#, fuzzy
 msgid "Attachment"
-msgstr ""
+msgstr "Anexo"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Binary file"
-msgstr ""
+msgstr "Ficheiro binario"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/dialogs/alttext_dialog.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: fs_image
 #. odoo-python
 #: code:addons/fs_image/fields.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cannot set alt_text on empty image (record %(record)s.%(field_name)s)"
 msgstr ""
+"Non se pode establecer alt_text nunha imaxe baleira (rexistro %(record)s.%"
+"(field_name)s)"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Clear"
-msgstr ""
+msgstr "Limpar"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Download"
-msgstr ""
+msgstr "Descargar"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 #. module: fs_image
 #: model:ir.model.fields,field_description:fs_image.field_fs_image_mixin__image
+#, fuzzy
 msgid "Image"
-msgstr ""
+msgstr "Imaxe"
 
 #. module: fs_image
 #: model:ir.model,name:fs_image.model_fs_image_mixin
+#, fuzzy
 msgid "Image Mixin"
-msgstr ""
+msgstr "Mixin de imaxe"
 
 #. module: fs_image
 #: model:ir.model.fields,field_description:fs_image.field_fs_image_mixin__image_medium
+#, fuzzy
 msgid "Image medium"
-msgstr ""
+msgstr "Imaxe mediana"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/dialogs/alttext_dialog.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Save changes"
-msgstr ""
+msgstr "Gardar cambios"
 
 #. module: fs_image
 #. odoo-javascript
 #: code:addons/fs_image/static/src/views/fields/fsimage_field.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Set Alt Text"
-msgstr ""
+msgstr "Establecer texto alt"
