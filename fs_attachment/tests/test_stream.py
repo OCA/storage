@@ -115,7 +115,7 @@ class TestStream(HttpCase):
             headers={},
             assert_status_code=200,
             assert_headers={
-                "Content-Type": "text/csv; charset=utf-8",
+                "Content-Type": "text/plain; charset=utf-8",
                 "Content-Disposition": "inline; filename=test2.txt",
             },
             assert_content=self.content,
