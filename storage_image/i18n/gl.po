@@ -6,154 +6,183 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.view_storage_image_abstract_kanban
+#, fuzzy
 msgid "<i class=\"fa fa-times\" title=\"Unlink\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-times\" title=\"Desvincular\"/>"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.view_storage_image_abstract_kanban
+#, fuzzy
 msgid "<span class=\"mr4\">Name: </span>"
-msgstr ""
+msgstr "<span class=\"mr4\">Nome: </span>"
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_storage_image__url_path
+#, fuzzy
 msgid "Accessible path, no base URL"
-msgstr ""
+msgstr "Ruta accesible, sen URL base"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
+#, fuzzy
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_image_relation_abstract__image_alt_name
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__alt_name
+#, fuzzy
 msgid "Alt Image name"
-msgstr ""
+msgstr "Nome alternativo da imaxe"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_form
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
 #: model_terms:ir.ui.view,arch_db:storage_image.view_storage_image_abstract_kanban
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
+#, fuzzy
 msgid "Backend"
-msgstr ""
+msgstr "Backend"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__backend_categ_id
+#, fuzzy
 msgid "Backend Category"
-msgstr ""
+msgstr "Categoría do servidor"
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_storage_image__backend_categ_id
+#, fuzzy
 msgid "Category to group backends for swapping operations"
-msgstr ""
+msgstr "Categoría para agrupar os backends nas operacións de intercambio"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__checksum
+#, fuzzy
 msgid "Checksum/SHA1"
-msgstr ""
+msgstr "Suma de verificación/SHA1"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__data
 #: model:ir.model.fields,help:storage_image.field_storage_image__data
+#, fuzzy
 msgid "Data"
-msgstr ""
+msgstr "Datos"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__extension
+#, fuzzy
 msgid "Extension"
-msgstr ""
+msgstr "Extensión"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__file_id
+#, fuzzy
 msgid "File"
-msgstr ""
+msgstr "Ficheiro"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_form
+#, fuzzy
 msgid "File Informations"
-msgstr ""
+msgstr "Información do ficheiro"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__file_size
+#, fuzzy
 msgid "File Size"
-msgstr ""
+msgstr "Tamaño do ficheiro"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_file__file_type
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__file_type
 #: model:ir.model.fields,field_description:storage_image.field_storage_thumbnail__file_type
+#, fuzzy
 msgid "File Type"
-msgstr ""
+msgstr "Tipo de ficheiro"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__filename
+#, fuzzy
 msgid "Filename without extension"
-msgstr ""
+msgstr "Nome de ficheiro sen extensión"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_storage_image__internal_url
+#, fuzzy
 msgid "HTTP URL to load the file directly from storage."
-msgstr ""
+msgstr "URL HTTP para cargar o ficheiro directamente desde o almacenamento."
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_storage_image__url
+#, fuzzy
 msgid "HTTP accessible path to the file"
-msgstr ""
+msgstr "Ruta de acceso HTTP ao ficheiro"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__human_file_size
+#, fuzzy
 msgid "Human File Size"
-msgstr ""
+msgstr "Tamaño do ficheiro lexible"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: storage_image
 #: model:ir.actions.act_window,name:storage_image.act_open_storage_image_view
@@ -164,182 +193,217 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_file_replace_view_form
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_form
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
+#, fuzzy
 msgid "Image"
-msgstr ""
+msgstr "Imaxe"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_image_relation_abstract__image_active
+#, fuzzy
 msgid "Image Active"
-msgstr ""
+msgstr "Imaxe activa"
 
 #. module: storage_image
 #: model:res.groups,name:storage_image.group_image_manager
+#, fuzzy
 msgid "Image Manager"
-msgstr ""
+msgstr "Xestor de imaxes"
 
 #. module: storage_image
 #: model:ir.model,name:storage_image.model_image_relation_abstract
+#, fuzzy
 msgid "Image Relation Abstract"
-msgstr ""
+msgstr "Relación de imaxe abstracta"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__internal_url
+#, fuzzy
 msgid "Internal Url"
-msgstr ""
+msgstr "URL interna"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_image_relation_abstract__is_public
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__is_public
+#, fuzzy
 msgid "Is Public"
-msgstr ""
+msgstr "É público"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_image_relation_abstract__image_url
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__image_medium_url
+#, fuzzy
 msgid "Medium thumb URL"
-msgstr ""
+msgstr "URL da miniatura mediana"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__mimetype
+#, fuzzy
 msgid "Mime Type"
-msgstr ""
+msgstr "Tipo de MIME"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_image_relation_abstract__image_name
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__name
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_form
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
+#, fuzzy
 msgid "Private"
-msgstr ""
+msgstr "Privado"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_search
+#, fuzzy
 msgid "Public"
-msgstr ""
+msgstr "Público"
 
 #. module: storage_image
 #. odoo-javascript
 #: code:addons/storage_image/static/src/js/StorageImageHandle.esm.js:0
+#, fuzzy
 msgid "Records have been successfully rearranged."
-msgstr ""
+msgstr "Os rexistros reordenáronse correctamente."
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_image_relation_abstract__is_public
 #: model:ir.model.fields,help:storage_image.field_storage_image__is_public
+#, fuzzy
 msgid "Reflects the `is_public` flag of the related backend."
-msgstr ""
+msgstr "Reflicte o indicador `is_public` do servidor relacionado."
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__relative_path
+#, fuzzy
 msgid "Relative Path"
-msgstr ""
+msgstr "Ruta relativa"
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_storage_image__relative_path
+#, fuzzy
 msgid "Relative location for backend"
-msgstr ""
+msgstr "Localización relativa do servidor"
 
 #. module: storage_image
 #: model:ir.actions.act_window,name:storage_image.storage_replace_file_action
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_form
+#, fuzzy
 msgid "Replace File"
-msgstr ""
+msgstr "Substituír ficheiro"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_image_relation_abstract__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__slug
+#, fuzzy
 msgid "Slug"
-msgstr ""
+msgstr "Slug"
 
 #. module: storage_image
 #: model:ir.model.fields,help:storage_image.field_storage_image__slug
+#, fuzzy
 msgid "Slug-ified name with ID for URL"
-msgstr ""
+msgstr "Nome convertido en slug con ID para URL"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__image_small_url
+#, fuzzy
 msgid "Small thumb URL"
-msgstr ""
+msgstr "URL da miniatura pequena"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__backend_id
+#, fuzzy
 msgid "Storage"
-msgstr ""
+msgstr "Almacenamento"
 
 #. module: storage_image
 #: model:ir.model,name:storage_image.model_storage_file
+#, fuzzy
 msgid "Storage File"
-msgstr ""
+msgstr "Ficheiro de almacenamento"
 
 #. module: storage_image
 #: model:ir.model,name:storage_image.model_storage_image
+#, fuzzy
 msgid "Storage Image"
-msgstr ""
+msgstr "Imaxe de almacenamento"
 
 #. module: storage_image
 #: model:ir.actions.server,name:storage_image.storage_image_swap_backend_server_action
+#, fuzzy
 msgid "Swap Storage Backend"
-msgstr ""
+msgstr "Intercambiar servidor de almacenamento"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__thumb_medium_id
+#, fuzzy
 msgid "Thumb Medium"
-msgstr ""
+msgstr "Miniatura mediana"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__thumb_small_id
+#, fuzzy
 msgid "Thumb Small"
-msgstr ""
+msgstr "Miniatura pequena"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__thumbnail_ids
+#, fuzzy
 msgid "Thumbnails"
-msgstr ""
+msgstr "Miniaturas"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__to_delete
+#, fuzzy
 msgid "To Delete"
-msgstr ""
+msgstr "A eliminar"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__url
+#, fuzzy
 msgid "Url"
-msgstr ""
+msgstr "URL"
 
 #. module: storage_image
 #: model:ir.model.fields,field_description:storage_image.field_storage_image__url_path
+#, fuzzy
 msgid "Url Path"
-msgstr ""
+msgstr "Ruta da URL"
 
 #. module: storage_image
 #: model:ir.model,name:storage_image.model_storage_file_replace
+#, fuzzy
 msgid "Wizard template allowing to replace a storage.file"
-msgstr ""
+msgstr "Modelo de asistente que permite substituír un storage.file"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.storage_image_view_kanban
+#, fuzzy
 msgid "alt_name"
-msgstr ""
+msgstr "alt_name"
 
 #. module: storage_image
 #: model_terms:ir.ui.view,arch_db:storage_image.view_storage_image_abstract_kanban
+#, fuzzy
 msgid "image_alt_name"
-msgstr ""
+msgstr "image_alt_name"
