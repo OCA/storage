@@ -449,11 +449,18 @@ when the <tt class="docutils literal">azure_uses_signed_url_for_x_sendfile</tt> 
 your web server is configured to handle these headers correctly. This
 typically involves setting up a location block in your web server
 configuration that matches the X-Accel-Redirect path and proxies the
-request to the Azure storage.</p>
+request to the Azure storage. This is the same mechanism as Odoo’s
+<a class="reference external" href="https://www.odoo.com/documentation/latest/administration/on_premise/deploy.html#serving-attachments">serving
+attachments</a>
+setup, except that the web server fetches the file from Azure instead of
+reading it from disk.</p>
 <p>For example, if you are using Nginx, you would add a location block like
 this:</p>
 <pre class="code nginx literal-block">
-<span class="k">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">^/fs_x_sendfile/(.*?)/(.*?)/(.*)</span><span class="w"> </span><span class="p">{</span><span class="w">
+<span class="c1"># in the server block: needed to resolve the storage host at request time
+</span><span class="k">resolver</span><span class="w"> </span><span class="s">&lt;your</span><span class="w"> </span><span class="s">DNS</span><span class="w"> </span><span class="s">server&gt;</span><span class="p">;</span><span class="w">
+
+</span><span class="k">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">^/fs_x_sendfile/(.*?)/(.*?)/(.*)</span><span class="w"> </span><span class="p">{</span><span class="w">
     </span><span class="kn">internal</span><span class="p">;</span><span class="w">
     </span><span class="kn">set</span><span class="w"> </span><span class="nv">$url_scheme</span><span class="w"> </span><span class="nv">$1</span><span class="p">;</span><span class="w">
     </span><span class="kn">set</span><span class="w"> </span><span class="nv">$url_host</span><span class="w"> </span><span class="nv">$2</span><span class="p">;</span><span class="w">
@@ -464,8 +471,55 @@ this:</p>
     </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$url_host</span><span class="p">;</span><span class="w">
     </span><span class="kn">proxy_ssl_server_name</span><span class="w"> </span><span class="no">on</span><span class="p">;</span><span class="w">
 
+    </span><span class="c1"># Serve the file with Odoo's headers, not Azure's
+</span><span class="w">    </span><span class="kn">proxy_hide_header</span><span class="w"> </span><span class="s">Content-Type</span><span class="p">;</span><span class="w">
+    </span><span class="kn">proxy_hide_header</span><span class="w"> </span><span class="s">Content-Disposition</span><span class="p">;</span><span class="w">
+    </span><span class="kn">proxy_hide_header</span><span class="w"> </span><span class="s">Cache-Control</span><span class="p">;</span><span class="w">
+    </span><span class="kn">proxy_hide_header</span><span class="w"> </span><span class="s">Expires</span><span class="p">;</span><span class="w">
+    </span><span class="kn">set</span><span class="w"> </span><span class="nv">$odoo_x_content_type_options</span><span class="w"> </span><span class="nv">$upstream_http_x_content_type_options</span><span class="p">;</span><span class="w">
+    </span><span class="kn">set</span><span class="w"> </span><span class="nv">$odoo_csp</span><span class="w"> </span><span class="nv">$upstream_http_content_security_policy</span><span class="p">;</span><span class="w">
+    </span><span class="kn">add_header</span><span class="w"> </span><span class="s">X-Content-Type-Options</span><span class="w"> </span><span class="nv">$odoo_x_content_type_options</span><span class="w"> </span><span class="s">always</span><span class="p">;</span><span class="w">
+    </span><span class="kn">add_header</span><span class="w"> </span><span class="s">Content-Security-Policy</span><span class="w"> </span><span class="nv">$odoo_csp</span><span class="w"> </span><span class="s">always</span><span class="p">;</span><span class="w">
+
+    </span><span class="c1"># Don't serve Azure's errors as the file
+</span><span class="w">    </span><span class="kn">proxy_intercept_errors</span><span class="w"> </span><span class="no">on</span><span class="p">;</span><span class="w">
+    </span><span class="kn">error_page</span><span class="w"> </span><span class="mi">404</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#64;fs_x_sendfile_not_found</span><span class="p">;</span><span class="w">
+    </span><span class="kn">error_page</span><span class="w"> </span><span class="mi">401</span><span class="w"> </span><span class="mi">403</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="mi">502</span><span class="w"> </span><span class="mi">503</span><span class="w"> </span><span class="mi">504</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#64;fs_x_sendfile_error</span><span class="p">;</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span><span class="k">location</span><span class="w"> </span><span class="s">&#64;fs_x_sendfile_not_found</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="kn">add_header</span><span class="w"> </span><span class="s">Cache-Control</span><span class="w"> </span><span class="s">no-store</span><span class="w"> </span><span class="s">always</span><span class="p">;</span><span class="w">
+    </span><span class="kn">return</span><span class="w"> </span><span class="mi">404</span><span class="p">;</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span><span class="k">location</span><span class="w"> </span><span class="s">&#64;fs_x_sendfile_error</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="kn">add_header</span><span class="w"> </span><span class="s">Cache-Control</span><span class="w"> </span><span class="s">no-store</span><span class="w"> </span><span class="s">always</span><span class="p">;</span><span class="w">
+    </span><span class="kn">return</span><span class="w"> </span><span class="mi">502</span><span class="p">;</span><span class="w">
 </span><span class="p">}</span>
 </pre>
+<p>On X-Accel-Redirect, Nginx keeps only a few headers of Odoo’s response
+(<tt class="docutils literal"><span class="pre">Content-Type</span></tt>, <tt class="docutils literal"><span class="pre">Content-Disposition</span></tt>, <tt class="docutils literal"><span class="pre">Cache-Control</span></tt>,
+<tt class="docutils literal">Expires</tt>, <tt class="docutils literal"><span class="pre">Set-Cookie</span></tt>), and adds Azure’s on top. Without the lines
+above:</p>
+<ul class="simple">
+<li>files are served with Azure’s <tt class="docutils literal"><span class="pre">Content-Type</span></tt>
+(<tt class="docutils literal"><span class="pre">application/octet-stream</span></tt>), so browsers download them instead of
+showing them, and Nginx doesn’t compress them</li>
+<li>if the blob has its own <tt class="docutils literal"><span class="pre">Content-Disposition</span></tt> or <tt class="docutils literal"><span class="pre">Cache-Control</span></tt>,
+both copies are sent</li>
+<li>Odoo’s <tt class="docutils literal"><span class="pre">X-Content-Type-Options</span></tt> and <tt class="docutils literal"><span class="pre">Content-Security-Policy</span></tt> are
+lost</li>
+<li>an Azure error (e.g. a missing blob or an expired signature) is served
+as the file, with Odoo’s <tt class="docutils literal"><span class="pre">Content-Type</span></tt> and <tt class="docutils literal"><span class="pre">Cache-Control</span></tt>:
+assets are cached for a year, so browsers could keep the error that
+long. Odoo’s <tt class="docutils literal"><span class="pre">Cache-Control</span></tt> can’t be removed there, <tt class="docutils literal"><span class="pre">no-store</span></tt>
+overrides it.</li>
+</ul>
+<p>Since an <tt class="docutils literal">add_header</tt> in a location drops the ones of the server
+block, repeat any you need in these locations (e.g.
+<tt class="docutils literal"><span class="pre">Strict-Transport-Security</span></tt>), or add <tt class="docutils literal">add_header_inherit merge;</tt> to
+them on Nginx 1.29.3 or later. The <tt class="docutils literal">ETag</tt>, <tt class="docutils literal"><span class="pre">Last-Modified</span></tt> and range
+requests are left to Azure, which answers conditional requests itself.</p>
 <p>Unlike the standard implementation of X-Accel-Redirect on non Azure
 storages, the Azure implementation does not require a base URL to be set
 in the storage configuration. The X-Accel-Redirect path is constructed
