@@ -6,328 +6,407 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: fs_folder
 #: model:ir.model,name:fs_folder.model_fs_folder_field_web_api
+#, fuzzy
 msgid "Abstract model providing the required api for the FsFolser "
-msgstr ""
+msgstr "Modelo abstracto que fornece a API necesaria para o FsFolser "
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Actions"
-msgstr ""
+msgstr "Accións"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Add File"
-msgstr ""
+msgstr "Engadir ficheiro"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Add Folder"
-msgstr ""
+msgstr "Engadir cartafol"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Add folder"
-msgstr ""
+msgstr "Engadir cartafol"
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+#, fuzzy
 msgid ""
 "An error occurred while listing files: '%s'\n"
 "This might happen if the folder was moved, renamed or deleted on the external storage.\n"
 "If this is expected you might want to unlink this folder."
 msgstr ""
+"Produciuse un erro ao listar os ficheiros: '%s'\n"
+"Isto pode ocorrer se o cartafol se moveu, renomeou ou eliminou no "
+"almacenamento externo.\n"
+"Se isto é o esperado, pode querer desvincular este cartafol."
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid ""
 "Are you sure that you want to delete this folder? The folder will be deleted"
 " on your external storage."
 msgstr ""
+"Confirma que quere eliminar este cartafol? O cartafol eliminarase no seu "
+"almacenamento externo."
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Are you sure that you want to remove this item?"
-msgstr ""
+msgstr "Está seguro de que desexa eliminar este elemento?"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid ""
 "Are you sure that you want to unlink this folder? The folder will be "
 "preserved on your external storage."
 msgstr ""
+"Confirma que quere desvincular este cartafol? O cartafol conservarase no seu "
+"almacenamento externo."
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.esm.js:0
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: fs_folder
 #: model:ir.model,name:fs_folder.model_bus_bus
+#, fuzzy
 msgid "Communication Bus"
-msgstr ""
+msgstr "Bus de comunicación"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.esm.js:0
+#, fuzzy
 msgid "Confirmation"
-msgstr ""
+msgstr "Confirmación"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Copy"
-msgstr ""
+msgstr "Copiar"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Create Folder"
-msgstr ""
+msgstr "Crear cartafol"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Cut"
-msgstr ""
+msgstr "Cortar"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Delete folder"
-msgstr ""
+msgstr "Eliminar cartafol"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder_item/fs_folder_item.xml:0
+#, fuzzy
 msgid "Download"
-msgstr ""
+msgstr "Descargar"
 
 #. module: fs_folder
 #: model:ir.model.fields.selection,name:fs_folder.selection__ir_model_fields__ttype__fs_folder
+#, fuzzy
 msgid "External Folder"
-msgstr ""
+msgstr "Cartafol externo"
 
 #. module: fs_folder
 #: model:ir.model,name:fs_folder.model_fs_storage
+#, fuzzy
 msgid "FS Storage"
-msgstr ""
+msgstr "Almacenamento FS"
 
 #. module: fs_folder
 #: model:ir.model.fields,field_description:fs_folder.field_ir_model_fields__ttype
+#, fuzzy
 msgid "Field Type"
-msgstr ""
+msgstr "Tipo de campo"
 
 #. module: fs_folder
 #: model:ir.model,name:fs_folder.model_ir_model_fields
+#, fuzzy
 msgid "Fields"
-msgstr ""
+msgstr "Campos"
 
 #. module: fs_folder
 #: model_terms:ir.ui.view,arch_db:fs_folder.fs_storage_form_view
+#, fuzzy
 msgid "Filesystem contents"
-msgstr ""
+msgstr "Contido do sistema de ficheiros"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.xml:0
+#, fuzzy
 msgid "Folder Name"
-msgstr ""
+msgstr "Nome do cartafol"
 
 #. module: fs_folder
 #: model:ir.model,name:fs_folder.model_fs_folder_field_value_adapter
+#, fuzzy
 msgid "Folder field value adapter"
-msgstr ""
+msgstr "Adaptador do valor do campo cartafol"
 
 #. module: fs_folder
 #: model:ir.model.fields,field_description:fs_folder.field_fs_storage__fs_name_sanitization_replace_char
+#, fuzzy
 msgid "Fs Name Sanitization Replace Char"
-msgstr ""
+msgstr "Carácter de substitución da sanitización do nome Fs"
 
 #. module: fs_folder
 #: model:ir.model.fields,help:fs_folder.field_fs_storage__sanitize_fs_name
+#, fuzzy
 msgid ""
 "If checked, the names of the filesystem items created by the fields will be "
 "sanitized. Invalid characters will be replaced by the value provided by the "
 "field 'fs_name_sanitizatio_replace_char'."
 msgstr ""
+"Se está marcado, os nomes dos elementos do sistema de ficheiros creados "
+"polos campos sanitizaranse. Os caracteres non válidos substituiranse polo "
+"valor fornecido polo campo 'fs_name_sanitizatio_replace_char'."
 
 #. module: fs_folder
 #: model:ir.model.fields,help:fs_folder.field_fs_storage__use_as_default_for_fs_contents
+#, fuzzy
 msgid ""
 "If checked, this storage will be used to store the content of the external "
 "filesystem fields by default. "
 msgstr ""
+"Se está marcado, este almacenamento usarase de forma predeterminada para "
+"gardar o contido dos campos externos do sistema de ficheiros. "
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Modified on"
-msgstr ""
+msgstr "Modificado o"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder_item/fs_folder_item.xml:0
+#, fuzzy
 msgid "More Actions"
-msgstr ""
+msgstr "Máis accións"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_storage.py:0
+#, fuzzy
 msgid ""
 "No default storage found for the content of the external filesystem fields "
 "for model %(model)s and field %(field)s. Please set a default storage in the"
 " filesystem storage configuration."
 msgstr ""
+"Non se atopou ningún almacenamento predeterminado para o contido dos campos "
+"externos do sistema de ficheiros para o modelo %(model)s e o campo %(field)"
+"s. Estabeleza un almacenamento predeterminado na configuración do "
+"almacenamento do sistema de ficheiros."
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.esm.js:0
+#, fuzzy
 msgid "Ok"
-msgstr ""
+msgstr "Aceptar"
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_storage.py:0
+#, fuzzy
 msgid "Only one storage can be used as default for filesystem contents."
 msgstr ""
+"Só se pode usar un almacenamento como predeterminado para o contido do "
+"sistema de ficheiros."
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Paste"
-msgstr ""
+msgstr "Pegar"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder_item/fs_folder_item.xml:0
+#, fuzzy
 msgid "Preview"
-msgstr ""
+msgstr "Vista previa"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "Rename"
-msgstr ""
+msgstr "Renomear"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Root"
-msgstr ""
+msgstr "Raíz"
 
 #. module: fs_folder
 #: model:ir.model.fields,field_description:fs_folder.field_fs_storage__sanitize_fs_name
+#, fuzzy
 msgid "Sanitize Fs Name"
-msgstr ""
+msgstr "Sanitizar o nome Fs"
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/upgrades/18.0.2.0.1/post-migration.py:0
+#, fuzzy
 msgid ""
 "The 'fs_folder_environment' module is not available. It is required to "
 "preserve the server environment managed fields of 'fs.storage'. Make it "
 "available on the addons path before upgrading 'fs_folder'."
 msgstr ""
+"O módulo 'fs_folder_environment' non está dispoñible. É necesario para "
+"conservar os campos xestionados polo ambiente do servidor de 'fs.storage'. "
+"Faga que estea dispoñible na ruta de addons antes de actualizar 'fs_folder'."
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_storage.py:0
+#, fuzzy
 msgid "The character to use as replacement can not be one of '%s'"
-msgstr ""
+msgstr "O carácter que se vai usar como substitución non pode ser un de '%s'"
 
 #. module: fs_folder
 #: model:ir.model.fields,help:fs_folder.field_fs_storage__fs_name_sanitization_replace_char
+#, fuzzy
 msgid ""
 "The character used to replace the invalid characters in the names of the "
 "filesystem items created by the fields."
 msgstr ""
+"O carácter usado para substituír os caracteres non válidos nos nomes dos "
+"elementos do sistema de ficheiros creados polos campos."
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+#, fuzzy
 msgid "The field is not an external filesystem field."
-msgstr ""
+msgstr "O campo non é un campo externo do sistema de ficheiros."
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_storage.py:0
+#, fuzzy
 msgid ""
 "The name '%(name)s' contains invalid characters %(invalid_chars)s.\n"
 "The following chars are not allowed: %(all_invalid_chars)s"
 msgstr ""
+"O nome '%(name)s' contén caracteres non válidos %(invalid_chars)s.\n"
+"Os seguintes caracteres non están permitidos: %(all_invalid_chars)s"
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+#, fuzzy
 msgid "Unknown field"
-msgstr ""
+msgstr "Campo descoñecido"
 
 #. module: fs_folder
 #. odoo-python
 #: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+#, fuzzy
 msgid "Unknown model"
-msgstr ""
+msgstr "Modelo descoñecido"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#, fuzzy
 msgid "Unlink folder"
-msgstr ""
+msgstr "Desvincular cartafol"
 
 #. module: fs_folder
 #: model:ir.model.fields,field_description:fs_folder.field_fs_storage__use_as_default_for_fs_contents
+#, fuzzy
 msgid "Use As Default For Fs Contents"
-msgstr ""
+msgstr "Usar como predeterminado para os contidos de Fs"
 
 #. module: fs_folder
 #. odoo-javascript
 #: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: fs_folder
 #. odoo-javascript
