@@ -96,26 +96,80 @@ In order to serve files using X-Accel-Redirect, you must ensure that
 your web server is configured to handle these headers correctly. This
 typically involves setting up a location block in your web server
 configuration that matches the X-Accel-Redirect path and proxies the
-request to the Azure storage.
+request to the Azure storage. This is the same mechanism as Odoo's
+`serving
+attachments <https://www.odoo.com/documentation/latest/administration/on_premise/deploy.html#serving-attachments>`__
+setup, except that the web server fetches the file from Azure instead of
+reading it from disk.
 
 For example, if you are using Nginx, you would add a location block like
 this:
 
 .. code:: nginx
 
+   # in the server block: needed to resolve the storage host at request time
+   resolver <your DNS server>;
 
-       location ~ ^/fs_x_sendfile/(.*?)/(.*?)/(.*) {
-           internal;
-           set $url_scheme $1;
-           set $url_host $2;
-           set $url_path $3;
-           set $url $url_scheme://$url_host/$url_path;
+   location ~ ^/fs_x_sendfile/(.*?)/(.*?)/(.*) {
+       internal;
+       set $url_scheme $1;
+       set $url_host $2;
+       set $url_path $3;
+       set $url $url_scheme://$url_host/$url_path;
 
-           proxy_pass $url$is_args$args;
-           proxy_set_header Host $url_host;
-           proxy_ssl_server_name on;
-        
-       }
+       proxy_pass $url$is_args$args;
+       proxy_set_header Host $url_host;
+       proxy_ssl_server_name on;
+
+       # Serve the file with Odoo's headers, not Azure's
+       proxy_hide_header Content-Type;
+       proxy_hide_header Content-Disposition;
+       proxy_hide_header Cache-Control;
+       proxy_hide_header Expires;
+       set $odoo_x_content_type_options $upstream_http_x_content_type_options;
+       set $odoo_csp $upstream_http_content_security_policy;
+       add_header X-Content-Type-Options $odoo_x_content_type_options always;
+       add_header Content-Security-Policy $odoo_csp always;
+
+       # Don't serve Azure's errors as the file
+       proxy_intercept_errors on;
+       error_page 404 = @fs_x_sendfile_not_found;
+       error_page 401 403 500 502 503 504 = @fs_x_sendfile_error;
+   }
+
+   location @fs_x_sendfile_not_found {
+       add_header Cache-Control no-store always;
+       return 404;
+   }
+
+   location @fs_x_sendfile_error {
+       add_header Cache-Control no-store always;
+       return 502;
+   }
+
+On X-Accel-Redirect, Nginx keeps only a few headers of Odoo's response
+(``Content-Type``, ``Content-Disposition``, ``Cache-Control``,
+``Expires``, ``Set-Cookie``), and adds Azure's on top. Without the lines
+above:
+
+- files are served with Azure's ``Content-Type``
+  (``application/octet-stream``), so browsers download them instead of
+  showing them, and Nginx doesn't compress them
+- if the blob has its own ``Content-Disposition`` or ``Cache-Control``,
+  both copies are sent
+- Odoo's ``X-Content-Type-Options`` and ``Content-Security-Policy`` are
+  lost
+- an Azure error (e.g. a missing blob or an expired signature) is served
+  as the file, with Odoo's ``Content-Type`` and ``Cache-Control``:
+  assets are cached for a year, so browsers could keep the error that
+  long. Odoo's ``Cache-Control`` can't be removed there, ``no-store``
+  overrides it.
+
+Since an ``add_header`` in a location drops the ones of the server
+block, repeat any you need in these locations (e.g.
+``Strict-Transport-Security``), or add ``add_header_inherit merge;`` to
+them on Nginx 1.29.3 or later. The ``ETag``, ``Last-Modified`` and range
+requests are left to Azure, which answers conditional requests itself.
 
 Unlike the standard implementation of X-Accel-Redirect on non Azure
 storages, the Azure implementation does not require a base URL to be set
