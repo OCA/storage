@@ -6,191 +6,243 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_backend_view_form
+#, fuzzy
 msgid ""
 "<strong>Note:</strong> Without a CDN base URL, files will be proxied\n"
 "                    through Odoo. This is acceptable for internal use with low traffic\n"
 "                    but suboptimal for high-volume public access as every request loads\n"
 "                    the file from the storage backend into memory."
 msgstr ""
+"<strong>Nota:</strong> Sen un URL base de CDN, os ficheiros pasarán por "
+"proxy\n"
+"                    a través de Odoo. Isto é aceptable para uso interno con "
+"pouco tráfico,\n"
+"                    pero non é óptimo para acceso público con moito tráfico, "
+"xa que cada solicitude carga\n"
+"                    o ficheiro desde o servidor de almacenamento na memoria."
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/models/storage_file.py:0
+#, fuzzy
 msgid "A destination storage is required."
-msgstr ""
+msgstr "É necesario un almacenamento de destino."
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__url_path
+#, fuzzy
 msgid "Accessible path, no base URL"
-msgstr ""
+msgstr "Ruta accesible, sen URL base"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/wizards/swap_backend.py:0
+#, fuzzy
 msgid ""
 "All selected records must belong to the same source storage backend. Found: "
 "%s"
 msgstr ""
+"Todos os rexistros seleccionados deben pertencer ao mesmo servidor de "
+"almacenamento de orixe. Atopados: %s"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_form
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "Backend"
-msgstr ""
+msgstr "Backend"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__backend_categ_id
+#, fuzzy
 msgid "Backend Category"
-msgstr ""
+msgstr "Categoría do servidor"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__backend_view_use_internal_url
+#, fuzzy
 msgid "Backend View Use Internal Url"
-msgstr ""
+msgstr "Vista do servidor usar URL interna"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_backend_view_form
+#, fuzzy
 msgid "Base URL used for files"
-msgstr ""
+msgstr "URL base utilizada para os ficheiros"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__base_url
+#, fuzzy
 msgid "Base Url"
-msgstr ""
+msgstr "URL base"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__base_url_for_files
+#, fuzzy
 msgid "Base Url For Files"
-msgstr ""
+msgstr "URL base para ficheiros"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_replace_view_form
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_swap_backend_view_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__backend_categ_id
 #: model:ir.model.fields,help:storage_file.field_storage_file_swap_backend__source_backend_categ_id
+#, fuzzy
 msgid "Category to group backends for swapping operations"
-msgstr ""
+msgstr "Categoría para agrupar os backends nas operacións de intercambio"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__checksum
+#, fuzzy
 msgid "Checksum/SHA1"
-msgstr ""
+msgstr "Suma de verificación/SHA1"
 
 #. module: storage_file
 #: model:ir.actions.server,name:storage_file.ir_cron_clean_storage_file_ir_actions_server
+#, fuzzy
 msgid "Clean Storage File"
-msgstr ""
+msgstr "Limpar ficheiro de almacenamento"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_replace_view_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__create_uid
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__create_uid
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__create_date
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__create_date
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__data
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__data
 #: model:ir.model.fields,help:storage_file.field_storage_file__data
+#, fuzzy
 msgid "Data"
-msgstr ""
+msgstr "Datos"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_backend__backend_view_use_internal_url
+#, fuzzy
 msgid ""
 "Decide if Odoo backend views should use the external URL (usually a CDN) or "
 "the internal url with direct access to the storage. This could save you some"
 " money if you pay by CDN traffic."
 msgstr ""
+"Decida se as vistas do servidor de Odoo deben usar o URL externo "
+"(normalmente un CDN) ou o URL interno con acceso directo ao almacenamento. "
+"Isto podería aforrarlle algo de diñeiro se paga por tráfico de CDN."
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_backend__is_public
+#, fuzzy
 msgid ""
 "Define if every files stored into this backend are public or not. Examples:\n"
 "Private: your file/image can not be displayed is the user is not logged (not available on other website);\n"
 "Public: your file/image can be displayed if nobody is logged (useful to display files on external websites)"
 msgstr ""
+"Define se todos os ficheiros almacenados neste servidor son públicos ou non. "
+"Exemplos:\n"
+"Privado: o seu ficheiro/imaxe non se pode mostrar se o usuario non iniciou "
+"sesión (non dispoñible noutros sitios web);\n"
+"Público: o seu ficheiro/imaxe pódese mostrar se ninguén iniciou sesión (útil "
+"para mostrar ficheiros en sitios web externos)"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__dest_backend_id
+#, fuzzy
 msgid "Destination Storage"
-msgstr ""
+msgstr "Almacenamento de destino"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/models/storage_file.py:0
+#, fuzzy
 msgid ""
 "Destination backend category must match source backend category for %s."
 msgstr ""
+"A categoría do servidor de destino debe coincidir coa categoría do servidor "
+"de orixe para %s."
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/wizards/swap_backend.py:0
+#, fuzzy
 msgid "Destination storage must differ from source."
-msgstr ""
+msgstr "O almacenamento de destino debe ser diferente do de orixe."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__display_name
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__display_name
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__extension
+#, fuzzy
 msgid "Extension"
-msgstr ""
+msgstr "Extensión"
 
 #. module: storage_file
 #: model:ir.model.fields.selection,name:storage_file.selection__storage_backend__served_by__external
+#, fuzzy
 msgid "External"
-msgstr ""
+msgstr "Externo"
 
 #. module: storage_file
 #: model:ir.actions.act_window,name:storage_file.act_open_storage_file_view
@@ -199,356 +251,442 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_replace_view_form
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_form
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "File"
-msgstr ""
+msgstr "Ficheiro"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__file_name
+#, fuzzy
 msgid "File Name"
-msgstr ""
+msgstr "Nome do ficheiro"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__file_size
+#, fuzzy
 msgid "File Size"
-msgstr ""
+msgstr "Tamaño do ficheiro"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__file_type
+#, fuzzy
 msgid "File Type"
-msgstr ""
+msgstr "Tipo de ficheiro"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/models/storage_file.py:0
+#, fuzzy
 msgid "File can not be updated, remove it and create a new one"
-msgstr ""
+msgstr "O ficheiro non se pode actualizar, elimíneo e cree un novo"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__filename_strategy
+#, fuzzy
 msgid "Filename Strategy"
-msgstr ""
+msgstr "Estratexia de nomes de ficheiro"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__filename
+#, fuzzy
 msgid "Filename without extension"
-msgstr ""
+msgstr "Nome de ficheiro sen extensión"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__file_ids
+#, fuzzy
 msgid "Files"
-msgstr ""
+msgstr "Ficheiros"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_swap_backend_view_form
+#, fuzzy
 msgid "Files to swap"
-msgstr ""
+msgstr "Ficheiros que intercambiar"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__internal_url
+#, fuzzy
 msgid "HTTP URL to load the file directly from storage."
-msgstr ""
+msgstr "URL HTTP para cargar o ficheiro directamente desde o almacenamento."
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__url
+#, fuzzy
 msgid "HTTP accessible path to the file"
-msgstr ""
+msgstr "Ruta de acceso HTTP ao ficheiro"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__human_file_size
+#, fuzzy
 msgid "Human File Size"
-msgstr ""
+msgstr "Tamaño do ficheiro lexible"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__id
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__id
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_backend_view_form
+#, fuzzy
 msgid ""
 "If you have changed parameters via server env settings the URL might look "
 "outdated."
 msgstr ""
+"Se cambiou os parámetros a través da configuración da contorna do servidor, "
+"a URL pode parecer desactualizada."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__internal_url
+#, fuzzy
 msgid "Internal Url"
-msgstr ""
+msgstr "URL interna"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__is_public
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__is_public
+#, fuzzy
 msgid "Is Public"
-msgstr ""
+msgstr "É público"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__keep_history
+#, fuzzy
 msgid "Keep History"
-msgstr ""
+msgstr "Manter o historial"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__keep_relations
+#, fuzzy
 msgid "Keep Relations"
-msgstr ""
+msgstr "Manter as relacións"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__keep_relations_visible
+#, fuzzy
 msgid "Keep Relations Visible"
-msgstr ""
+msgstr "Manter visibles as relacións"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file_replace__keep_history
+#, fuzzy
 msgid "Keep an archived copy of the record holding the replaced file."
 msgstr ""
+"Manter unha copia arquivada do rexistro que contén o ficheiro substituído."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__write_uid
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__write_uid
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__write_date
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_replace__write_date
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file_replace__keep_relations
+#, fuzzy
 msgid "Link the archived copy to the same records."
-msgstr ""
+msgstr "Ligar a copia arquivada aos mesmos rexistros."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__mimetype
+#, fuzzy
 msgid "Mime Type"
-msgstr ""
+msgstr "Tipo de MIME"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__name
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_replace_view_form
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: storage_file
 #: model:ir.model.fields.selection,name:storage_file.selection__storage_backend__filename_strategy__name_with_id
+#, fuzzy
 msgid "Name and ID"
-msgstr ""
+msgstr "Nome e ID"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_backend__url_include_directory_path
+#, fuzzy
 msgid ""
 "Normally the directory_path it's for internal usage. If this flag is enabled"
 " the path will be used to compute the public URL."
 msgstr ""
+"Normalmente o directory_path é para uso interno. Se se activa esta opción, a "
+"ruta utilizarase para calcular o URL público."
 
 #. module: storage_file
 #: model:ir.model.fields.selection,name:storage_file.selection__storage_backend__served_by__odoo
+#, fuzzy
 msgid "Odoo"
-msgstr ""
+msgstr "Odoo"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/wizards/swap_backend.py:0
+#, fuzzy
 msgid "Please select a destination storage."
-msgstr ""
+msgstr "Seleccione un almacenamento de destino."
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/wizards/swap_backend.py:0
+#, fuzzy
 msgid "Please select at least one file."
-msgstr ""
+msgstr "Seleccione polo menos un ficheiro."
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "Private"
-msgstr ""
+msgstr "Privado"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_view_search
+#, fuzzy
 msgid "Public"
-msgstr ""
+msgstr "Público"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_backend_view_form
+#, fuzzy
 msgid "Recompute base URL for files"
-msgstr ""
+msgstr "Recalcular o URL base dos ficheiros"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__is_public
+#, fuzzy
 msgid "Reflects the `is_public` flag of the related backend."
-msgstr ""
+msgstr "Reflicte o indicador `is_public` do servidor relacionado."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__relative_path
+#, fuzzy
 msgid "Relative Path"
-msgstr ""
+msgstr "Ruta relativa"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__relative_path
+#, fuzzy
 msgid "Relative location for backend"
-msgstr ""
+msgstr "Localización relativa do servidor"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_replace_view_form
+#, fuzzy
 msgid "Replace File"
-msgstr ""
+msgstr "Substituír ficheiro"
 
 #. module: storage_file
 #: model:ir.model,name:storage_file.model_ir_actions_report
+#, fuzzy
 msgid "Report Action"
-msgstr ""
+msgstr "Acción de informe"
 
 #. module: storage_file
 #: model:ir.model.fields.selection,name:storage_file.selection__storage_backend__filename_strategy__hash
+#, fuzzy
 msgid "SHA hash"
-msgstr ""
+msgstr "Clave SHA"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__served_by
+#, fuzzy
 msgid "Served By"
-msgstr ""
+msgstr "Servido por"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_backend_view_form
+#, fuzzy
 msgid ""
 "Served by Odoo option will use `web.base.url` as the base URL.\n"
 "                    <br/>Make sure this parameter is properly configured and accessible\n"
 "                    from everwhere you want to access the service."
 msgstr ""
+"A opción servida por Odoo usará `web.base.url` como URL base.\n"
+"                    <br/>Asegúrese de que este parámetro estea configurado "
+"correctamente e sexa accesible\n"
+"                    desde calquera lugar desde o que queira acceder ao "
+"servizo."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__slug
+#, fuzzy
 msgid "Slug"
-msgstr ""
+msgstr "Slug"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_file__slug
+#, fuzzy
 msgid "Slug-ified name with ID for URL"
-msgstr ""
+msgstr "Nome convertido en slug con ID para URL"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__source_backend_categ_id
+#, fuzzy
 msgid "Source Backend Category"
-msgstr ""
+msgstr "Categoría do servidor de orixe"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file_swap_backend__source_backend_id
+#, fuzzy
 msgid "Source Storage"
-msgstr ""
+msgstr "Almacenamento de orixe"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__backend_id
+#, fuzzy
 msgid "Storage"
-msgstr ""
+msgstr "Almacenamento"
 
 #. module: storage_file
 #: model:ir.model,name:storage_file.model_storage_backend
+#, fuzzy
 msgid "Storage Backend"
-msgstr ""
+msgstr "Servidor de almacenamento"
 
 #. module: storage_file
 #: model:ir.model,name:storage_file.model_storage_file
+#, fuzzy
 msgid "Storage File"
-msgstr ""
+msgstr "Ficheiro de almacenamento"
 
 #. module: storage_file
 #: model:ir.model.fields,help:storage_file.field_storage_backend__filename_strategy
+#, fuzzy
 msgid ""
 "Strategy to build the name of the file to be stored.\n"
 "Name and ID: will store the file with its name + its id.\n"
 "SHA Hash: will use the hash of the file as filename (same method as the native attachment storage)"
 msgstr ""
+"Estratexia para construír o nome do ficheiro que se vai almacenar.\n"
+"Nome e ID: almacenará o ficheiro co seu nome + o seu id.\n"
+"Hash SHA: usará o hash do ficheiro como nome de ficheiro (mesmo método que o "
+"almacenamento nativo de anexos)"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_swap_backend_view_form
+#, fuzzy
 msgid "Swap Files"
-msgstr ""
+msgstr "Intercambiar ficheiros"
 
 #. module: storage_file
 #: model:ir.actions.act_window,name:storage_file.storage_file_swap_backend_action
 #: model:ir.actions.server,name:storage_file.storage_file_swap_backend_server_action
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_file_swap_backend_view_form
+#, fuzzy
 msgid "Swap Storage Backend"
-msgstr ""
+msgstr "Intercambiar servidor de almacenamento"
 
 #. module: storage_file
 #: model:ir.model,name:storage_file.model_storage_file_swap_backend
+#, fuzzy
 msgid "Swap storage files between backends"
-msgstr ""
+msgstr "Intercambiar ficheiros de almacenamento entre servidores"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/upgrades/18.0.1.3.1/post-migration.py:0
+#, fuzzy
 msgid ""
 "The 'storage_file_environment' module is not available. It is required to "
 "preserve the server environment managed fields of 'storage.backend'. Make it"
 " available on the addons path before upgrading 'storage_file'."
 msgstr ""
+"O módulo 'storage_file_environment' non está dispoñible. É necesario para "
+"preservar os campos xestionados da contorna do servidor de "
+"'storage.backend'. Faga que estea dispoñible na ruta de addons antes de "
+"actualizar 'storage_file'."
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/models/storage_file.py:0
+#, fuzzy
 msgid ""
 "The filename strategy is empty for the backend %s.\n"
 "Please configure it"
 msgstr ""
+"A estratexia de nome de ficheiro está baleira para o servidor %s.\n"
+"Por favor, configúrea"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/models/storage_file.py:0
+#, fuzzy
 msgid ""
 "The filename strategy is empty for the backend %s.\n"
 "Please configure it."
 msgstr ""
+"A estratexia de nome de ficheiro está baleira para o servidor %s.\n"
+"Por favor, configúrea."
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/wizards/replace_file.py:0
+#, fuzzy
 msgid "The new file is identical to the current one."
-msgstr ""
+msgstr "O novo ficheiro é idéntico ao actual."
 
 #. module: storage_file
 #: model:ir.model.constraint,message:storage_file.constraint_storage_file_path_uniq
+#, fuzzy
 msgid "The private path must be uniq per backend"
-msgstr ""
+msgstr "A ruta privada debe ser única por servidor"
 
 #. module: storage_file
 #. odoo-python
 #: code:addons/storage_file/wizards/replace_file.py:0
+#, fuzzy
 msgid "The same content is already stored in file '%(name)s' (ID %(id)s)."
-msgstr ""
+msgstr "O mesmo contido xa está almacenado no ficheiro '%(name)s' (ID %(id)s)."
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__to_delete
+#, fuzzy
 msgid "To Delete"
-msgstr ""
+msgstr "A eliminar"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__url
+#, fuzzy
 msgid "Url"
-msgstr ""
+msgstr "URL"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_backend__url_include_directory_path
+#, fuzzy
 msgid "Url Include Directory Path"
-msgstr ""
+msgstr "A URL inclúe a ruta do directorio"
 
 #. module: storage_file
 #: model:ir.model.fields,field_description:storage_file.field_storage_file__url_path
+#, fuzzy
 msgid "Url Path"
-msgstr ""
+msgstr "Ruta da URL"
 
 #. module: storage_file
 #: model_terms:ir.ui.view,arch_db:storage_file.storage_backend_view_form
+#, fuzzy
 msgid ""
 "When served by external service you might have special environment configuration\n"
 "                    for building final files URLs.\n"
@@ -557,8 +695,20 @@ msgid ""
 "                    and you still want to see the images you might need to refresh this URL\n"
 "                    to make sure images and/or files are loaded correctly."
 msgstr ""
+"Cando o servizo é atendido por un servizo externo, pode ter unha "
+"configuración de contorno especial\n"
+"                    para crear as URL finais dos ficheiros.\n"
+"                    <br/>Por motivos de rendemento, a URL base calcúlase e "
+"almacénase.\n"
+"                    Se cambia algúns parámetros (por exemplo: no contorno de "
+"desenvolvemento local ou en instancias especiais)\n"
+"                    e aínda quere ver as imaxes, pode que necesite "
+"actualizar esta URL\n"
+"                    para asegurarse de que as imaxes e/ou ficheiros se "
+"carguen correctamente."
 
 #. module: storage_file
 #: model:ir.model,name:storage_file.model_storage_file_replace
+#, fuzzy
 msgid "Wizard template allowing to replace a storage.file"
-msgstr ""
+msgstr "Modelo de asistente que permite substituír un storage.file"
