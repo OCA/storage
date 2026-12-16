@@ -3,6 +3,8 @@
 import warnings
 from unittest import mock
 
+import fsspec
+
 from odoo.exceptions import ValidationError
 from odoo.tools import mute_logger, safe_eval
 
@@ -312,3 +314,19 @@ class TestFSStorage(TestFSStorageCase):
             safe_eval.safe_eval(
                 "env['fs.storage'].search([]).unlink()", {"env": self.env}
             )
+
+    def test_protocols_skip_removed_implementation(self):
+        # adlfs raises an AttributeError for "adl", which fsspec still lists
+        get_filesystem_class = fsspec.get_filesystem_class
+
+        def _get_filesystem_class(protocol):
+            if protocol == "adl":
+                raise AttributeError("removed from adlfs")
+            return get_filesystem_class(protocol)
+
+        with mock.patch.object(fsspec, "get_filesystem_class", _get_filesystem_class):
+            protocols = dict(self.backend._get_protocols())
+            options_protocols = dict(self.backend._get_options_protocol())
+        for result in (protocols, options_protocols):
+            self.assertIn("file", result)
+            self.assertNotIn("adl", result)
