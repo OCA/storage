@@ -708,8 +708,9 @@ class TestFSAttachment(TestFSAttachmentCommon):
                     self.assertTrue(attachment.store_fname.startswith("tmp_dir://"))
 
     def test_write_name_transactional(self):
-        """If the transaction is rolled back after a change of name, the
-        attachment must still reference an existing file"""
+        """If a savepoint is rolled back after a change of name, the attachment
+        must still reference an existing file, even if this file has been
+        written by the current transaction, before the savepoint"""
         self.temp_backend.use_as_default_for_attachments = True
         attachment = self.ir_attachment_model.create(
             {"name": "test.txt", "raw": b"content"}
@@ -718,8 +719,6 @@ class TestFSAttachment(TestFSAttachmentCommon):
         initial_filename = f"test-{attachment.id}-0.txt"
         initial_store_fname = attachment.store_fname
         self.assertEqual(initial_store_fname, f"tmp_dir://{initial_filename}")
-        # simulate the commit of the transaction that created the file
-        self.env.cr.postcommit.data.pop("fs_attachment.written_files", None)
         try:
             with self.env.cr.savepoint():
                 attachment.name = "test2.txt"

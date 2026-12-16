@@ -573,9 +573,9 @@ class IrAttachment(models.Model):
                 fs.copy(filename, new_filename_with_path)
             elif old_store_fname not in written_files:
                 # The file has not been written by the current transaction
-                # We can't rename it to ensure that in case of rollback
-                # the original one still exists... In place we copy
-                # the original and we mark it to GC
+                # since the last savepoint. We can't rename it to ensure that in
+                # case of rollback the original one still exists... In place we
+                # copy the original and we mark it to GC
                 fs.copy(filename, new_filename_with_path)
                 self._fs_mark_for_gc(old_store_fname)
             else:
@@ -593,11 +593,16 @@ class IrAttachment(models.Model):
     @api.model
     def _fs_get_files_written_in_transaction(self) -> set[str]:
         """Return the store_fname of the files written into a filesystem
-        storage by the current transaction.
+        storage by the current transaction or since the last explicit
+        savepoint.
         """
-        return self.env.cr.postcommit.data.setdefault(
-            "fs_attachment.written_files", set()
-        )
+        precommit = self.env.cr.precommit
+        key = "fs_attachment.written_files"
+        if key not in precommit.data:
+            precommit.data[key] = set()
+            # ensures a callback is registered...
+            precommit.add(precommit.data[key].clear)
+        return precommit.data[key]
 
     def _count_by_store_fname(self) -> dict[str, int]:
         """Return the number of attachments stored in each file of self"""
