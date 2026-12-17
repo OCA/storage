@@ -1,0 +1,1 @@
+Move the content of an attachment to the storage its new `res_model` routes to when it is linked to a record after its creation (chatter, portal and composer uploads). Set the `fs_attachment_no_relocate` context key to keep it where it is.
