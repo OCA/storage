@@ -1,7 +1,9 @@
 from datetime import datetime as dt
+from datetime import timezone
 from functools import partial
 
-from odoo import SUPERUSER_ID, api, models
+from odoo import api, models
+from odoo.api import SUPERUSER_ID
 from odoo.modules.registry import Registry
 
 
@@ -30,7 +32,7 @@ class FSStorage(models.Model):
                     partial(
                         self.update_refresh_token_on_user,
                         client=client,
-                        db_name=self._cr.dbname,
+                        db_name=self.env.cr.dbname,
                         user_id=self.env.user.id,
                     ),
                 )
@@ -46,7 +48,11 @@ class FSStorage(models.Model):
             if user:
                 token = client.parse_response_token(res)
                 ts = token.get("expires_at", False)
-                valid_untill = dt.fromtimestamp(ts) if ts else False
+                valid_untill = (
+                    dt.fromtimestamp(ts, tz=timezone.utc).replace(tzinfo=None)
+                    if ts
+                    else False
+                )
                 user.write(
                     {
                         "microsoft_drive_token": token.get("access_token", False),

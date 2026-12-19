@@ -10,11 +10,11 @@ class ResUsers(models.Model):
 
     def _get_oauth2_client_params(self):
         self.ensure_one()
-        get_param = self.env["ir.config_parameter"].sudo().get_param
+        get_str = self.env["ir.config_parameter"].sudo().get_str
         return {
-            "client_id": get_param("microsoft_drive_client_id"),
-            "client_secret": get_param("microsoft_drive_client_secret"),
-            "token_endpoint": get_param("microsoft_account.token_endpoint"),
+            "client_id": get_str("microsoft_drive_client_id"),
+            "client_secret": get_str("microsoft_drive_client_secret"),
+            "token_endpoint": get_str("microsoft_account.token_endpoint"),
         }
 
     def _get_oauth2_params(self):
