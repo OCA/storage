@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+microsoft_drive_account_reset_access,microsoft_drive_account_reset_access,microsoft.drive.account.reset,base.group_system,cru,

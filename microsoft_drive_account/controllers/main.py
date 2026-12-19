@@ -12,7 +12,9 @@ from odoo.addons.microsoft_account.controllers import main
 
 
 class MicrosoftAuth(main.MicrosoftAuth):
-    @http.route("/ms_drive_account/status", type="json", auth="user", methods=["POST"])
+    @http.route(
+        "/ms_drive_account/status", type="jsonrpc", auth="user", methods=["POST"]
+    )
     def check_user_connected(self, from_url=None, **kwargs):
         """Check if the user is connected to Microsoft Drive.
 
@@ -36,7 +38,7 @@ class MicrosoftAuth(main.MicrosoftAuth):
         state = json.loads(kw.get("state", "{}"))
         service = state.get("s")
         url_return = state.get("f")
-        base_url = request.env["ir.config_parameter"].sudo().get_param("web.base.url")
+        base_url = request.env["ir.config_parameter"].sudo().get_str("web.base.url")
         redirect_uri = f"{base_url}/microsoft_account/authentication"
         if not service or (kw.get("code") and not url_return):
             raise BadRequest()
