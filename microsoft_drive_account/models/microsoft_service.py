@@ -10,7 +10,7 @@ class MicrosoftService(models.AbstractModel):
     @api.model
     def _get_drive_scope(self):
         ICP = self.env["ir.config_parameter"].sudo()
-        scope = ICP.get_param(
+        scope = ICP.get_str(
             "microsoft_drive_client_scope",
             "offline_access openid Files.ReadWrite.All Sites.ReadWrite.All",
         )
@@ -24,15 +24,6 @@ class MicrosoftService(models.AbstractModel):
         if self.env.context.get("microsoft_drive"):
             return self._get_drive_scope()
         return super()._get_calendar_scope()
-
-    @api.model
-    def generate_refresh_token(self, service, authorization_code):
-        _self = self
-        if service == "drive":
-            _self = self.with_context(microsoft_drive=True)
-        return super(MicrosoftService, _self).generate_refresh_token(
-            service, authorization_code
-        )
 
     @api.model
     def _get_microsoft_tokens(self, authorize_code, service, redirect_uri):

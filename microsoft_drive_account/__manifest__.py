@@ -3,9 +3,8 @@
 
 {
     "name": "Microsoft account for Drive",
-    "summary": """
-        Link user with Microsoft """,
-    "version": "18.0.2.0.0",
+    "summary": "Link user with Microsoft",
+    "version": "20.0.1.0.0",
     "license": "LGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/storage",
@@ -15,15 +14,14 @@
     "data": [
         "wizards/microsoft_drive_account_reset.xml",
         "views/res_users.xml",
-        "security/microsoft_drive_account_reset.xml",
+        "security/ir.access.csv",
     ],
     "demo": [],
     "assets": {
         "web.assets_backend": [
             "microsoft_drive_account/static/src/js/fields/**/*",
         ],
-    'installable': False,
-},
+    },
     "maintainers": ["lmignon"],
-    'installable': False,
+    "installable": True,
 }

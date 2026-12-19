@@ -3,15 +3,18 @@
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
  */
 
-import {Component, useState} from "@odoo/owl";
+import {Component, proxy, useProps} from "@odoo/owl";
 import {registry} from "@web/core/registry";
 import {standardFieldProps} from "@web/views/fields/standard_field_props";
 import {useService} from "@web/core/utils/hooks";
 import {user} from "@web/core/user";
 
 export class MSDriveConnectField extends Component {
+    static template = "microsoft_drive_account.MSDriveConnectField";
+    props = useProps(standardFieldProps);
+
     setup() {
-        this.state = useState({
+        this.state = proxy({
             value: this.props.record.data[this.props.name],
         });
         this.orm = useService("orm");
@@ -74,10 +77,7 @@ export class MSDriveConnectField extends Component {
     }
 }
 
-MSDriveConnectField.template = "microsoft_drive_account.MSDriveConnectField";
-MSDriveConnectField.props = standardFieldProps;
-MSDriveConnectField.supportedTypes = ["selection"];
-
 registry.category("fields").add("ms_drive_connect", {
     component: MSDriveConnectField,
+    supportedTypes: ["selection"],
 });
