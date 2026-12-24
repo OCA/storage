@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 # pylint: disable=method-required-super
 import base64
-import itertools
 import mimetypes
 import os.path
 from io import BytesIO, IOBase
@@ -272,7 +271,7 @@ class FSFile(fields.Binary):
             att.res_id: self._convert_attachment_to_cache(att)
             for att in records.env["ir.attachment"].sudo().search(domain)
         }
-        records.env.cache.insert_missing(records, self, map(data.get, records._ids))
+        self._insert_cache(records, map(data.get, records._ids))
 
     def create(self, record_values):
         if not record_values:
@@ -282,12 +281,7 @@ class FSFile(fields.Binary):
                 cache_value = self.convert_to_cache(value, record)
                 attachment = self._create_attachment(record, cache_value)
                 cache_value = self._convert_attachment_to_cache(attachment)
-                record.env.cache.update(
-                    record,
-                    self,
-                    [cache_value],
-                    dirty=False,
-                )
+                self._update_cache(record, cache_value)
 
     def _create_attachment(self, record, cache_value: FSFileValue):
         ir_attachment = (
@@ -319,25 +313,24 @@ class FSFile(fields.Binary):
         # discard recomputation of self on records
         records.env.remove_to_compute(self, records)
         # update the cache, and discard the records that are not modified
-        cache = records.env.cache
         cache_value = self.convert_to_cache(value, records)
-        records = cache.get_records_different_from(records, self, cache_value)
+        records = self._filter_not_equal(records, cache_value)
         if not records:
-            return records
+            return
         if self.store:
             # determine records that are known to be not null
-            not_null = cache.get_records_different_from(records, self, None)
+            not_null = self._filter_not_equal(records, None)
 
         if self.store:
             # Be sure to invalidate the cache for the modified records since
             # the value of the field has changed and the new value will be linked
             # to the attachment record used to store the file in the storage.
-            cache.remove(records, self)
+            self._invalidate_cache(records.env, records._ids)
         else:
             # if the field is not stored and a value is set, we need to
             # set the value in the cache since the value (the case for computed
             # fields)
-            cache.update(records, self, itertools.repeat(cache_value))
+            self._update_cache(records, cache_value)
         # retrieve the attachments that store the values, and adapt them
         if self.store and any(records._ids):
             real_records = records.filtered("id")
@@ -369,7 +362,7 @@ class FSFile(fields.Binary):
                     new_cache_value = self._convert_attachment_to_cache(
                         atts.filtered(lambda att, rec=record: att.res_id == rec.id)
                     )
-                    cache.update(record, self, [new_cache_value], dirty=False)
+                    self._update_cache(record, new_cache_value)
                 # create the missing attachments
                 missing = real_records - atts_records
                 if missing:
@@ -379,13 +372,9 @@ class FSFile(fields.Binary):
                     for att in created:
                         record = records.browse(att.res_id)
                         new_cache_value = self._convert_attachment_to_cache(att)
-                        record.env.cache.update(
-                            record, self, [new_cache_value], dirty=False
-                        )
+                        self._update_cache(record, new_cache_value)
             else:
                 atts.unlink()
-
-        return records
 
     def _convert_attachment_to_cache(self, attachment: IrAttachment) -> FSFileValue:
         return FSFileValue(attachment=attachment)

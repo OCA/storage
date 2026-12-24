@@ -6,9 +6,9 @@ import os
 import tempfile
 from io import BytesIO
 
-from odoo_test_helper import FakeModelLoader
 from PIL import Image
 
+from odoo.orm.model_classes import add_to_registry
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.fs_storage.models.fs_storage import FSStorage
@@ -21,11 +21,14 @@ class TestFsFile(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
-        cls.loader = FakeModelLoader(cls.env, cls.__module__)
-        cls.loader.backup_registry()
         from .models import TestModel
 
-        cls.loader.update_registry((TestModel,))
+        add_to_registry(cls.registry, TestModel)
+        cls.registry._setup_models__(cls.env.cr, [TestModel._name])
+        cls.registry.init_models(
+            cls.env.cr, [TestModel._name], {"models_to_check": True}
+        )
+        cls.addClassCleanup(cls.registry.__delitem__, TestModel._name)
 
         cls.create_content = b"content"
         cls.write_content = b"new content"
@@ -40,11 +43,6 @@ class TestFsFile(TransactionCase):
 
     def setUp(self):
         super().setUp()
-        # Remove check_attrs cleanup if exists to avoid conflict with FakeModelLoader.
-        # since superClass uses it for its own puposes not relevant for our tests.
-        check_attrs = (getattr(self, "check_attrs", None), tuple(), {})
-        if check_attrs in self._cleanups:
-            self._cleanups.remove(check_attrs)
         self.temp_dir: FSStorage = self.env["fs.storage"].create(
             {
                 "name": "Temp FS Storage",
@@ -59,7 +57,6 @@ class TestFsFile(TransactionCase):
     def tearDownClass(cls):
         if os.path.exists(cls.tmpfile_path):
             os.remove(cls.tmpfile_path)
-        cls.loader.restore_registry()
         return super().tearDownClass()
 
     def _test_create(self, fs_file_value):
