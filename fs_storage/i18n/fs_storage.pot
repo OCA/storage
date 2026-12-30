@@ -738,9 +738,3 @@ msgid ""
 "This list is the one supported by the fsspec library (see https://filesystem-spec.readthedocs.io/en/latest). A filesystem protocolis added by default and refers to the odoo local filesystem.\n"
 "Pay attention that according to the protocol, some options must beprovided through the options field."
 msgstr ""
-
-#. module: fs_storage
-#. odoo-python
-#: code:addons/fs_storage/models/fs_storage.py:0
-msgid "ls"
-msgstr ""
