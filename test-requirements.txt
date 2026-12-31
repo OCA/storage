@@ -2,3 +2,6 @@ odoo_test_helper
 requests_mock
 vcrpy-unittest
 s3fs>=2025.3.0
+odoo-addon-server_environment @ git+https://github.com/OCA/server-env.git@refs/pull/307/head#subdirectory=server_environment
+odoo-addon-fs-attachment @ git+https://github.com/OCA/storage.git@refs/pull/679/head#subdirectory=fs_attachment
+odoo-addon-fs-storage-environment @ git+https://github.com/OCA/storage.git@refs/pull/708/head#subdirectory=fs_storage_environment
